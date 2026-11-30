@@ -1,0 +1,11 @@
+services:
+  spotterai:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_API_BASE_URL: ${SARVAM_API_BASE_URL:-https://api.sarvam.ai}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-simran_enhi_customer}
+      SPOTTER_COACH_API_BASE_URL: ${SPOTTER_COACH_API_BASE_URL:-}
+      SPOTTER_COACH_ACCESS_TOKEN: ${SPOTTER_COACH_ACCESS_TOKEN:-}

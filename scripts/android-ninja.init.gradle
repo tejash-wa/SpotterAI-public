@@ -1,0 +1,22 @@
+// Applied by build-android.ps1; never edit generated Android or npm packages.
+def ninjaPath = System.getProperty('spotter.ninja.path')
+if (!ninjaPath || !new File(ninjaPath).isFile()) {
+  throw new GradleException('Pass -Dspotter.ninja.path=<verified Ninja 1.13.2 executable>')
+}
+
+gradle.beforeProject { project ->
+  project.afterEvaluate {
+    def android = project.extensions.findByName('android')
+    if (android == null || !android.hasProperty('defaultConfig')) return
+
+    def cmake = android.defaultConfig.externalNativeBuild.cmake
+    def arguments = [
+      "-DCMAKE_MAKE_PROGRAM=${ninjaPath.replace('\\', '/')}",
+      '-DCMAKE_OBJECT_PATH_MAX=1024'
+    ]
+    arguments.each { argument ->
+      if (!cmake.arguments.contains(argument)) cmake.arguments(argument)
+    }
+    project.logger.lifecycle("SpotterAI Ninja override: ${project.path}")
+  }
+}

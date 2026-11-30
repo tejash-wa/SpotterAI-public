@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "spotterai-coach-dev",
+  "main": "workers/coach/index.ts",
+  "compatibility_date": "2026-11-18",
+  "vars": {
+    "SPOTTER_COACH_MODEL": "deepseek/deepseek-v4.1-flash-1017",
+    "SPOTTER_COACH_REASONING": "none"
+  },
+  "secrets": {
+    "required": ["OPENROUTER_API_KEY", "SPOTTER_COACH_ACCESS_TOKEN"]
+  },
+  "ratelimits": [
+    {
+      "name": "COACH_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ]
+}

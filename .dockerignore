@@ -1,0 +1,10 @@
+node_modules
+.git
+.env*
+!.env.example
+.tmp
+.expo
+android
+ios
+docs/proposals
+web/dist

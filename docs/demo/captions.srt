@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:06,000
+You're a beginner in an Indian gym. No trainer. Just a machine, and a guess.
+
+2
+00:00:06,000 --> 00:00:15,000
+You feel it in your shoulder, not your chest, and you can't tell why. And with sweaty hands, typing is no help.
+
+3
+00:00:15,000 --> 00:00:19,500
+So talk to it. This is SpotterAI.
+
+4
+00:00:20,000 --> 00:00:23,000
+Seated pec fly. I tap, and talk.
+
+5
+00:00:23,000 --> 00:00:25,000
+"Start set."
+
+6
+00:00:25,000 --> 00:00:29,500
+Move with control. You can end the set at any time.
+
+7
+00:00:30,000 --> 00:00:33,000
+Mid-set, my shoulder is doing the work.
+
+8
+00:00:34,000 --> 00:00:37,000
+"I feel it in my shoulder, not chest."
+
+9
+00:00:38,000 --> 00:00:43,500
+Guide both handles through the same smooth arc, like closing two big doors.
+
+10
+00:00:44,000 --> 00:00:54,000
+That tick means it heard me. Then one cue: where to feel it, one thing to focus on, and a picture to hold. Hinglish works too.
+
+11
+00:00:55,000 --> 00:00:57,000
+"Done."
+
+12
+00:00:57,000 --> 00:01:00,000
+Did you feel it in your chest?
+
+13
+00:01:01,000 --> 00:01:02,500
+"No."
+
+14
+00:01:03,000 --> 00:01:11,000
+Picture hugging a big tree. Keep your elbows softly bent, and bring the handles together in front of your chest.
+
+15
+00:01:12,000 --> 00:01:17,000
+No repeat. New picture, new action.
+
+16
+00:01:18,000 --> 00:01:20,000
+A few reps. I feel it.
+
+17
+00:01:21,000 --> 00:01:22,500
+"Yes."
+
+18
+00:01:23,000 --> 00:01:27,000
+Got it. I will remember that cue for a matching set.
+
+19
+00:01:28,000 --> 00:01:31,000
+Saved on this phone. No account. Next set.
+
+20
+00:01:32,000 --> 00:01:33,500
+"Start set."
+
+21
+00:01:34,000 --> 00:01:42,000
+Picture hugging a big tree. Keep your elbows softly bent, and bring the handles together in front of your chest.
+
+22
+00:01:43,000 --> 00:01:45,500
+Same words that worked.
+
+23
+00:01:46,000 --> 00:01:49,000
+Now, something hurts.
+
+24
+00:01:50,000 --> 00:01:52,000
+"Dard ho raha hai."
+
+25
+00:01:52,000 --> 00:01:56,500
+Put the weight down and check with the trainer on the floor.
+
+26
+00:01:57,000 --> 00:01:59,500
+It stops. No diagnosis.
+
+27
+00:02:00,000 --> 00:02:05,000
+Here's what's under the hood. The mic opens only when I tap.
+
+28
+00:02:06,000 --> 00:02:15,000
+Each cue is a three-layer chain. Movement stays internal. Only the focus and the analogy are spoken, so it stays short.
+
+29
+00:02:16,000 --> 00:02:24,000
+The coach is a fast language model behind a server proxy, so no provider keys ship in the app.
+
+30
+00:02:25,000 --> 00:02:30,000
+Each reply is checked against a shared schema before it's spoken.
+
+31
+00:02:31,000 --> 00:02:35,000
+And your workout memory stays on this phone.
+
+32
+00:02:40,000 --> 00:02:48,000
+What's next: more exercises, iPhone after Android, and earbud control, which we're still researching.
+
+33
+00:02:49,000 --> 00:02:57,000
+Try it: web app, APK and code, all linked below. SpotterAI. Say what you feel, and lift better.

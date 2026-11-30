@@ -1,0 +1,31 @@
+# Upload set for `gcloud run deploy --source .` (SPT-38).
+# The Dockerfile only needs package.json, package-lock.json, web/, src/, and server/.
+# Keep secrets and large native or generated trees out of Cloud Build.
+.gcloudignore
+.git
+.gitignore
+
+# Secrets and local credentials
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Dependencies, native projects, and build output
+node_modules/
+android/
+ios/
+modules/**/android/build/
+.expo/
+.build-tools/
+.tmp/
+dist/
+coverage/
+
+# Docs not used by the image
+docs/proposals/

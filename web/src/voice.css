@@ -1,0 +1,13 @@
+.voice-first .hero{padding-bottom:25px}
+.voice-console{margin-top:28px;padding:18px;background:#f5e4ce;border:1px solid #edcda8;border-radius:20px;display:flex;align-items:center;gap:22px}
+.talk-button{border:0;flex:0 0 116px;width:116px;height:116px;border-radius:50%;background:#d96838;color:#fff;font:800 24px Outfit,Arial,sans-serif;box-shadow:0 0 0 8px #edc5a8,0 9px 20px #bb583e38}
+.talk-button:hover{background:#bc532b}.talk-button.listening{background:#9d392c;animation:pulse 1.2s infinite}
+.voice-console>div{display:flex;flex-direction:column;gap:9px}.voice-console strong{font:700 21px Outfit;color:#473022}.voice-console span{color:#896d57;line-height:1.45}
+.voice-details{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.voice-details span{font-size:12px;font-weight:700;color:#8b674d;background:#f5e9da;border-radius:30px;padding:7px 10px}
+.voice-first .metrics{margin-top:28px}.replay-button{border:0;background:none;color:#bc5c35;font-weight:800;padding:8px 0 0}
+.transcript-line,.timing-line{font-size:14px;margin-top:15px;color:#745a48}.transcript-line span{font-size:11px;font-weight:800;letter-spacing:1px;color:#a66a46;margin-right:10px}.timing-line{font-size:12px;color:#9b8270}
+.feedback-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}.feedback-actions span{font-weight:800;margin-right:5px}.feedback-actions button{border:1px solid #d9b493;background:#fff7ed;border-radius:10px;padding:9px 13px;color:#8b4c2f;font-weight:800}
+.manual-actions{border-top:1px solid #f0e2d1;padding-top:22px}.selected-regions{font-size:13px;color:#806d5e;min-height:24px;margin-bottom:8px}
+.text-fallback{border-top:1px solid #eee1cf;margin-top:20px;padding-top:18px}.text-fallback summary{cursor:pointer;color:#8a6045;font-weight:800}.text-fallback label{display:block;margin:16px 0 8px}.text-fallback .ask-button{width:100%}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #e5a288,0 9px 20px #bb583e38}}
+@media(max-width:560px){.voice-console{flex-direction:column;text-align:center}.talk-button{flex-basis:auto;width:108px;height:108px}.voice-console>div{align-items:center}.voice-first .panel-head{display:block}}

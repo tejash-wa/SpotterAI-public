@@ -1,0 +1,147 @@
+# Open problems
+
+## Hackathon web slice
+
+**Deployed coach Worker rejects live cues (found 2026-11-30).** `deepseek/deepseek-v4.1-flash-1017` fills `spokenAnswer` on cue decisions and sometimes writes analogies over 13 words. Before this fix, `composeGroundedCoachDecision` rejected every live cue, 2 of 2 probes. The composer now ignores `spokenAnswer` on a cue, and the prompt asks for analogies of 10 words or fewer. The deployed Worker keeps the old behavior until `npm run coach:worker:deploy`. Until then, the web loop plays cached cues. Browser SpeechRecognition (en-IN) is now the default speech input. Its accuracy in a gym and on Android Chrome is unmeasured.
+
+SPT-34 now has a wired browser voice turn: tap recording, a codemix STT proxy, local command and pain routing, a validated Worker cue request, feedback memory, and Sarvam or browser speech output. Repository and mock-upstream checks do not establish live Sarvam/Worker latency, gym microphone accuracy, audible onset, or earbud interception. The Node proxy has rate limits but no caller authentication, so a key-configured instance must stay local/private until an access gate is added. The current SVG body map is intentionally not carried into the web UI; replacement art needs named tappable regions and redistribution review. Docker is not installed in the present development shell, so container startup must be checked in an environment with Docker before claiming submission readiness. IndexedDB state is local to that browser profile and does not sync with Android SQLite.
+
+SPT-38 hosts the demo on a public, unauthenticated Cloud Run URL because judges and the mic need HTTPS. That knowingly relaxes the local/private rule above: anyone with the URL can spend the coach cohort credential's quota and the Sarvam key, bounded only by the proxy and Worker rate limits and max instances 2. Mitigations are a budget alert, sharing the URL only for judging, dropping min instances to 0 after the demo, and rotating both secrets afterwards. A caller access gate remains open.
+
+
+## Exercise lesson entry
+
+SPT-23 separates exercise browsing from the active form draft and routes a chosen catalog exercise through an exercise-keyed lesson. The seated-pec-fly lesson can start the same exercise plan; unknown exercises, missing lessons, missing plans, and unconfirmed equipment are explicit states. The route and lookup have repository checks. On 2026-11-21, an install over existing CMF Phone 1 data preserved the active seated-row workout and unresolved report while exercise discovery opened the correct seated-pec-fly lesson by touch. The lesson named the pec-fly machine as required and explicitly said gym availability was unconfirmed. Its start action correctly refused to replace the active row workout. A clean pec-fly start and restart, plus the missing-lesson state by touch, remain physical sub-gates. The current storyboard remains illustrative draft content owned by the visual lesson work.
+
+## Standalone coaching service access
+
+SPT-24 has a deployed stateless Worker boundary with server-side provider credentials, request and response validation, a 16 KiB request ceiling, sanitized errors, and a configured per-cohort rate limit. The user confirmed that the existing account-wide Workers.dev namespace may host the independently named SpotterAI Worker, so namespace migration and Worker deletion are no longer blockers. A standalone APK reached the Worker over validated Jio mobile data with no ADB reverse, displayed a live cue, stayed alive, showed a recoverable error when all networks were disabled, and retained working local controls and persistence. The text workout surface does not expose the returned model ID or server request time, so production telemetry still needs a privacy-reviewed design. The embedded cohort bearer credential can be extracted from the APK; rotate it when this test build is retired, and do not use this mechanism for wider distribution. Install enrollment, device attestation, or user authentication remains a later access-control decision.
+
+## Android launcher artwork beyond the target device
+
+SPT-32 preserves the user-supplied square PNG and configures a separate transparent foreground with generous outer padding through Expo. The CMF Phone 1 / Android 16 launcher-search and recent-app surfaces rendered the complete badge without visible clipping on 2026-11-19. Other OEM masks, Play Store listing artwork, a future vector redraw, and trademark review remain distribution concerns rather than blockers for the target-device slice. The raster source remains retained for provenance.
+
+## Joined row session and adaptive cue gate
+
+The SPT-19 code path now uses a host model for the seated-row/lower-back form check when configured, with a versioned ACE seated-row fact set and explicit eligible action IDs. Prior failed actions are excluded rather than rephrased. A rest-phase opportunity can prepare a model speak-or-silence decision for the following briefing; SQLite records one decision and prevents replay after restart. This is limited to a real, same-session row outcome from the just-completed set. No phone run has yet established whether the cue is useful, timely, audible, or correctly silent. The source reference and schema do not replace qualified exercise-content review. A phone-only untethered run also needs a secure hosted adapter; the current host service requires USB reverse. Other exercises and visual movement frames remain outside this narrow response path.
+
+The host process started locally with the host-only key and the new model default. An endpoint smoke request was not run: automatic approval review rejected sending a lower-back form-report payload to OpenRouter without explicit authorization for that provider transfer. Local schema, adapter, history, and persistence checks remain available; no live model response or device timing is claimed from this checkpoint.
+
+After the user explicitly authorized this transfer, a bounded live host check on 2026-11-10 returned a valid `steady_torso` cue, then a retry after reported failure selected a distinct `foot_support` action. The next-set decision returned silence for both a failed and a helpful prior cue; adding an instruction to speak after failure did not change that result, so it was reverted. This exposed a more important state case: the form screen already asks for a new cue immediately after “still off.” The opportunity rule now suppresses a next-set cue when that newer cue is still awaiting feedback, or when a later dismissal supersedes the old outcome. The host checks establish contract behavior for these synthetic inputs only, not cue quality, latency on the phone, or useful proactivity.
+
+The first installed `08fdf1d` APK restored the saved row briefing and stayed alive after restart, but a harmless text question failed before reaching the host: Android 16 rejected cleartext HTTP to `127.0.0.1`. ADB reverse was present; the release manifest had neither a cleartext exception nor a network security config. A repository Expo plugin now generates a narrow loopback-only exception, leaving other HTTP destinations blocked. The corrected APK still needs the same on-phone request repeated.
+
+The corrected `5782ab7` APK passed that same phone request and restored the row briefing after restart, so the loopback network block is resolved for this connected build. Its single 3,587 ms coaching HTTP result is too slow to establish the intended quick voice experience, and the real row → feedback → next-set path remains untested because the user was not at a row machine. The host remains a USB-reversed development adapter; untethered gym use requires a secure hosted endpoint.
+
+The configured form path now falls back to a labeled local row cue when the host cannot be reached. A bad provider response remains visible as an error for evaluation. The focused offline fallback has a repository test but still needs a phone check with a single lower-back report and no host.
+
+The `faaea63` fallback APK installed after ADB reconnected. It restored the row briefing without a USB reverse and stayed alive with no focused app crash logs. The earlier unresolved row report contains three felt regions and was preserved rather than changed to manufacture the narrow fallback condition. Physical fallback cue behavior and a real-set outcome remain open.
+
+SPT-19 now has a prepared seated-row plan, explicit session start, local plan snapshot, and set-linked form history in code. On CMF Phone 1, installation preserved the older pec-fly session; active pec-fly handoff parked the earlier row report, and both survived restart. A seated-row plan and a lower-back report also survived restart after an automated test set. The test set was closed without a coaching outcome; a fresh row briefing was left ready. The resumed-draft edge case now keeps feedback from another session or set from relabeling an older cue in memory, and the updated APK installed and restored the fresh row briefing. The existing unlinked synthetic row check remains excluded from memory. The user has not yet performed a real row → felt-region → cue → outcome → next-set check; actual cue usefulness and set linkage through the full history are still open. The two row cues remain provisional source-backed drafts, and the movement visual and broader exercise library are separate work. Voice form advice outside reviewed content is bounded to the prepared body-map check.
+
+SPT-27 connects the active-set form action to the side-aware body report and reuses the existing Android recognition and cue audio-focus adapters. Code supports tap-only, speech-only, combined input, correction, cancel/retry/error states, typed fallback, same-exercise draft preservation, and spoken pain routing. The CMF Phone 1 has not yet verified microphone permission, Android recognizer cancellation, music restoration, all seven acceptance cases, or restart persistence for this branch. Recognition quality remains an evaluated provider concern rather than a prerequisite for preserving the form report. A hosted coach endpoint and broader reviewed guidance remain outside SPT-27.
+
+## Reviewed visual and coaching content
+
+SPT-13 now rejects draft or unevidenced guidance at the runtime content boundary. The schema cannot determine whether a movement claim is accurate, a reviewer is qualified, an SVG is anatomically faithful, or an imported asset may be redistributed. Keep generated and imported assets in draft until human content review and SPT-14 licensing clearance; do not infer a diagnosis from selected body regions.
+
+SPT-14 source review is recorded in [ASSET_LICENSES.md](ASSET_LICENSES.md). The current body map is original. MIT body geometry and CC BY-SA exercise frames are candidates with their notices; openGym's exercise media is excluded. Individual free-exercise-db image provenance remains unresolved, so no bulk image import is cleared.
+
+Tracker: [Define the reviewed biomechanics content contract](https://linear.app/bongulus-labs/issue/SPT-13/define-the-reviewed-biomechanics-content-contract)
+
+## Body-map discovery prototype
+
+SPT-15 has an original SVG body-map prototype and a small generic exercise sample. The CMF Phone 1 check confirmed region taps and the exercise panel; the revised flow represented both left triceps and left back shoulder. The user found the report alone insufficient. The SPT-18 integrated draft now ties the selected exercise to felt regions, a provisional seated-row cue, retry, explicit resolution, and a locally saved open draft. Two live-model smoke turns produced contradictory or implausible lower-back advice, so the form-check path now uses two narrow source-backed prototype cues and withholds advice for other combinations. The standalone APK verified retry and restart persistence without Metro; coaching usefulness during a real row, audible quality, pain-stop from this screen, feels-right closure, and qualified content review remain open. The SVG remains coarse; a larger region/equipment library should grow from licensed geometry and reviewed content. SPT-14 source decisions are recorded above; this prototype uses no third-party artwork.
+
+The local form-check trail now distinguishes performed-set, exploratory, and synthetic events and retains exercise-neutral action IDs plus source, content, model, set, region, and time provenance. Memory exposes only matching performed-set attempts with an explicit helpful or still-off outcome. Older rows infer performed-set status only from an existing session and set link; no known historical synthetic row used that shape. Repository scenarios cover two days, conflicting outcomes, another exercise, reworded actions, unanswered cues, and synthetic exclusion. Phone migration and restart remain unverified for this schema extension, and no real later-day coaching improvement has been observed. The event trail records user feedback, not a proven cause.
+
+Tracker: [Prototype body-map discovery and form-concern input](https://linear.app/bongulus-labs/issue/SPT-15/prototype-body-map-discovery-and-form-concern-input)
+
+## SPT-16 movement storyboard
+
+The new original three-position seated-pec-fly sketch is reachable from the workout screen beside the body-map link; it is not yet connected to the form-check or coach cue. It now shows a seat, dotted inward handle paths, and phase descriptions. Touch, drag, accessibility actions, and optional phase vibration are implemented, but clarity, haptic usefulness, and rendered 60 fps remain unmeasured on the CMF Phone 1. It illustrates handle travel only; the model's cue is not yet matched to a phase, and no numeric setup or compensation advice has qualified review. Do not promote it as form guidance until the physical and content gates pass.
+
+## SPT-22 bounded movement content
+
+The first seated-pec-fly content pack is a versioned prototype using repository-owned storyboard geometry and paraphrased movement facts from the cited ACE lying-chest-fly reference. It supports a qualitative chest-primary/shoulder-secondary overlay only while edited joints remain near the reference pose. In-bounds edits outside that evidence envelope return `unknown`; out-of-bounds handles return a constraint violation. The pack does not yet support a claimed upper/lower-chest shift, a detected fault, individual machine dimensions, or a personalized safe range. Those claims require specific evidence and a new versioned mapping rather than a prompt change. SPT-21 must still choose the phone interaction, and SPT-25 must render and measure it.
+
+## Workout loop integration
+
+SPT-9 provides a deterministic local set/rest/cadence state machine with structured form-concern input and a pain-stop outcome. SPT-10 connects those actions to a chest-day screen, SQLite set rows, restart replay, and an exportable event trail; its CMF Phone 1 persistence, pain-stop, and loaded-app offline action checks passed on 2026-10-20. A cold launch without Metro remains unverified for this development build. The form-concern report carries user words only; body-map input, mechanical-cause mapping, and a pose scrubber remain Milestone B work under SPT-13 through SPT-16.
+
+## Windows native build path length
+
+Resolved for the SPT-8 target build on 2026-10-19: the Android SDK CMake installation bundles Ninja 1.10.2, which hit Windows object-path limits. The repository helper verified official Ninja 1.13.2, applied `CMAKE_OBJECT_PATH_MAX=1024` through a Gradle init script, and produced an installable debug APK on the CMF Phone 1. Normal development builds require Metro reachable over IPv4 at `127.0.0.1:8081` through ADB reverse. The broader voice and audio performance gates remain separate device work.
+
+Tracker: [Make the Expo 57 foundation installable and persistent](https://linear.app/bongulus-labs/issue/SPT-8/make-the-expo-57-foundation-installable-and-persistent)
+
+## Provider credential in repository history
+
+During SPT-8 recovery, `validation-framework` was found to track `.env.local` with a nonempty provider key. The current file was scrubbed and then removed from the integration branch on 2026-10-19; the old value remains in Git history. Treat that credential as compromised: confirm its rotation or revocation and assess whether history cleanup is needed before promoting to `main`. No key is required by the SPT-8 local build or SQLite check. Do not copy its value into documentation or mobile configuration.
+
+During the SPT-2 device diagnostic, Expo loaded a nonempty key from the locally ignored `.env.local` and recorded its value in an ignored development log. That generated log was removed after the run; the local environment file was not changed. Confirm that the key is rotated or revoked, and keep provider credentials in server-side configuration. Run offline mobile diagnostics with `EXPO_NO_DOTENV=1` so Expo does not load that file.
+
+## Headset media-button ownership
+
+Android routes headset buttons to the active media session. When Spotify or another player owns that session, SpotterAI cannot rely on receiving single/double/long-press events. Service APIs and MCP integrations can control playback but do not transfer hardware-event ownership.
+
+Plan: prototype a native Android media-session experiment after the reliable voice/on-screen completion path works. Measure behavior with Spotify and one other player. This does not block the verified slice.
+
+Tracker: [Decide whether headset media buttons belong in the MVP](https://linear.app/bongulus-labs/issue/SPT-5/decide-whether-headset-media-buttons-belong-in-the-mvp)
+
+## Android music focus across players
+
+SPT-4 now has a separate development-only audio-focus diagnostic so music behavior can be measured without changing the installed SPT-2 gym-test APK. Its native module compiled in the Expo 57 debug build on 2026-10-30; the CMF Phone 1 check is still pending. Spotify is the first target; neither YouTube Music nor Apple Music is installed yet, so a second player is needed for the documented two-player gate. The system may duck, pause, or ignore a focus request depending on the current player and output route; only a physical check can establish the behavior. The diagnostic voice is Android system TTS, so a passing music-focus result would still need integration with the selected coaching voice.
+
+Tracker: [Prove media ducking across common Android players](https://linear.app/bongulus-labs/issue/SPT-4/prove-media-ducking-across-common-android-players)
+
+## Local voice integration maturity
+
+SPT-17 now has a text-driven contextual turn path and experimental Android-default and offline SenseVoice-plus-VAD recognition choices through the same validated, persistent workout handler and system TTS output. The integrated APK installed on the CMF Phone 1 and all 40 prior speech trials remain accessible. Two Android-default turns took 16,025 and 10,952 ms from tap to focus release; one offline SenseVoice/VAD turn took 14,063 ms. Capture alone took 6,883, 5,922, and 6,485 ms respectively. The requests differ, so these samples do not rank recognizers, and earlier gym transcript results reject SenseVoice as a gym default. The first cue used poor seated-pec-fly movement wording; the second named two biceps exercises during a chest-day briefing and the user rated it poor. The offline turn preserved an occupied-equipment request, but the user wanted a reason for the alternatives. Off-session questions should be answered briefly and followed by a stay-or-switch question without altering the saved plan. Qwen and GPT-4.1 Mini both failed at least one varied host-only equipment or follow-up probe, so model response quality remains open. Voice naturalness, audible onset, gym recognition, and music restoration remain unverified. The 699 MB universal debug APK is an internal test artifact, not a delivery-size result. A live host smoke exposed wrong set-count prose even with a valid schema; local state now owns set-count and timer answers while the provider selects the request kind. The host key belongs in `.env.coach.local`, outside Expo's env loader, because Expo records loaded env values in a local start log. On 2026-11-02 the active key also appeared in a diagnostic tool result while inspecting that log; the user reports rotating it before the live turn. Retain manual controls when the service fails.
+
+Tracker: [Connect one contextual workout voice turn end to end](https://linear.app/bongulus-labs/issue/SPT-17/connect-one-contextual-workout-voice-turn-end-to-end)
+
+## SPT-2 native candidate observations
+
+The SPT-2 Expo 57 native diagnostic loads pinned Sherpa ONNX 1.13.8, Zipformer small English int8, and Kokoro English int8 on the CMF Phone 1. One user-spoken “start my set” was transcribed exactly; the post-capture decode took 111 ms. The user initially reported the Kokoro cue clear and natural, then later described the voice as computerized. Five warm full-cue runs had p95 5.93 s from TTS request to playback setup just before the first AudioTrack write, well beyond the provisional 500 ms gate; the legacy timer did not wait for that write to succeed. A first streaming callback also arrived well after the gate. Preparing one fixed cue before playback reduced its actual first buffer-write time to 36–97 ms over five plays after 6.0 s of one-time generation, but new sentences remain slow and first audible sound has not been measured. The diagnostic has not yet tested headset/musical interference or sustained-workout thermals. The 533 MB universal debug APK is also too large to treat as a delivery-size result; ABI splitting and model delivery need separate decisions.
+
+The user also observed intermittent command substitutions in informal tests and described the voice as computerized. The repeatable SPT-2 field screen stores expected and heard phrases, failures, condition, setup note, and timings locally. Its standalone APK passed offline cold-launch, model-load, saved-trial, restart, and share-sheet checks on the CMF Phone 1 on 2026-10-20. One uncontrolled silent-window smoke trial yielded `AND`; it was excluded from accuracy estimates and cleared from the phone.
+
+On 2026-10-20, the user reported repeated wrong transcriptions during an actual-gym run and again in a quiet room, then stopped the test early because it was unusable. The 12 saved trial rows were extracted from the phone: exact spoken matches were 0/2 in the gym and 0/7 in the quiet room; nonempty transcripts occurred in 1/1 and 1/2 silent windows respectively. The report is retained locally under ignored `.build-tools/speech/field-reports/` with SHA-256 `F6564A23A98EC98CB41B535AE1665D0C8C8D1468C144A99415BC9F06F6E7C01D`. These small, incomplete samples reject the current Zipformer small int8 configuration as a default candidate without estimating general recognition accuracy. Tuning a fixed phrase list would not establish reliable understanding of unanticipated workout speech. The fixed four-second recording also cannot establish endpoint-to-transcript latency. The cause could include model capacity, microphone processing, capture setup, or endpointing; this run does not isolate them.
+
+Plan: retain the typed adapter and compare SenseVoice small int8 with the rejected Zipformer baseline on the CMF Phone 1. SenseVoice fixed capture matched 3/4 user-confirmed spoken phrases in one quiet-room pass, while one silent window returned `I.`; the fixed recording still took about 4.2 seconds. With pinned Silero VAD, three quiet-room spoken phrases matched and four unattended silent windows stayed empty; capture ended in 1.85–2.70 seconds and decode took 90–282 ms. The phone's Android on-device service matched one of three displayed spoken phrases; its post-endpoint result came in 3–64 ms, but capture took 3.54–4.00 seconds, and one empty no-command window lasted 9.3 seconds. On 2026-11-02, the app's saved summary showed SenseVoice plus VAD at only 2/9 exact matches for the actual-gym condition versus 7/7 for the selected quiet-room rows. The user reported unusable dictation. These rows reject SenseVoice plus VAD as the current gym default; no raw audio was saved, so model robustness, microphone capture, and endpoint segmentation cannot yet be separated from the original clips. The forced Android on-device service has no saved gym trials. The newly added Android default service compiled, installed, and returned 2/3 exact matches in a small quiet-room check; its latest “How many sets left” became `how many states left` after 2.61 seconds to endpoint. Its gym accuracy and useful-intent latency are unknown. Compare a stronger provider if this no-key path fails a workout interaction; retain local workout data and manual controls offline. Test natural voice output separately.
+
+Tracker: [Validate the on-device speech stack on the target phone](https://linear.app/bongulus-labs/issue/SPT-2/validate-the-on-device-speech-stack-on-the-target-phone)
+
+## Coaching model default
+
+Qwen3-30B-A3B is the current baseline, but its observed price and throughput differ from the original PRD. A newer Qwen or another price-comparable model may win the evaluation.
+
+Plan: run the fixed evaluation in `VERIFICATION.md`; select by measured quality, p95 latency, reliability, and session cost.
+
+SPT-3 now has a host-only repeatable runner with shared runtime-schema validation and a bounded spend. A host pilot is evidence about that host network and the provider routing at the time of the run; it does not establish the target-phone Wi-Fi latency gate. Human review is still needed for clarity, biomechanical conservatism, and whether a cue contains only one action.
+
+A separate contextual guidance suite covers alternatives, off-session requests, prior failed cues, felt-region uncertainty, and pain. Its 2026-11-10 host run found GPT-4.1 nano passed 7/8 deterministic checks, Qwen3.5-9B 3/8, and Qwen3-30B-A3B 1/8. Manual review still found missing requested reasons and low-value or risky advice. Automatic checks cannot establish useful coaching or personal adaptation; these timings must not be pooled with the original pilot.
+
+The SPT-3 proactive speak/silence suite ran on the host on 2026-11-10. GPT-4.1 nano chose the expected action in 10/11 cases, but interrupted an already-cued set; both Qwen candidates missed the relevant failed-cue opportunity, and Qwen3-30B-A3B ignored a novel form report. A Qwen response also passed automatic checks while failing to answer an off-session request first. This suite evaluates decisions before audio, so it cannot establish phone request-to-silence latency or prove biomechanical correctness. Silence on uneventful or quiet-mode opportunities and avoiding repeated failed advice remain explicit gates.
+
+On 2026-10-20, ten-prompt host pilots returned schema-valid output for Qwen3-30B-A3B, GPT-4.1 nano, and Qwen3.5-9B with reasoning disabled. Their first-clause p95 values were 1.598 s, 1.961 s, and 4.977 s respectively, all above the provisional 0.700 s ceiling. Qwen3.5-9B with provider-default reasoning returned empty content in ten of ten calls at the 240-token limit. The model default remains undecided; see `MODEL_BAKEOFF.md` for sample counts and limits.
+
+SPT-28 sets `deepseek/deepseek-v4.1-flash-1017`, reasoning off, as a provisional deploy-time default on public benchmark evidence and a 20-call host smoke test of the cue-chain shape. It is not a completed bake-off: analogy quality has no human review, the existing SPT-3 suites have not been re-run on this model, and phone first-clause latency is unmeasured. OpenRouter routes the snapshot to many third-party providers, so latency and behavior can vary by route. The coach uses one server-side OpenRouter key; users signing in with their own OpenAI or Anthropic accounts would need user identity and a per-user credential design, which Milestone C has not started.
+
+The cue chain's movement facts paraphrase ACE, but the focus variants and the analogy safety rules are drafts awaiting trainer review. The analogy filter blocks obvious medical and outcome words only; it cannot judge whether an analogy suggests an unsafe motion. SPT-28 rejects invented actions and visual mappings when no versioned content pack exists, but the current registry contains only the prototype seated-pec-fly pack. Expanding exercise coverage requires reviewed packs rather than prompt-only technique claims. The new `/grounded-coach` route is deployed and has deterministic Worker and outage coverage, but an authorized live request and phone-UI integration remain open; joining it to the workout belongs to SPT-29.
+
+Tracker: [Choose the coaching model through a measured bake-off](https://linear.app/bongulus-labs/issue/SPT-3/choose-the-coaching-model-through-a-measured-bake-off)
+
+## SQLite-to-D1 synchronization
+
+D1 is SQLite-compatible, not a transparent replica of the mobile database. Identity, authorization, conflict resolution, tombstones, retry semantics, and migration compatibility remain open.
+
+Plan: preserve stable IDs and sync metadata locally, then design cloud sync in Milestone C.
+
+## Exercise-content licensing and clinical review
+
+Open datasets and SVG libraries have different licenses, identifiers, and anatomical quality. Coaching cues also need expert review before broad release.
+
+Plan: record provenance and license per imported asset, ship a small curated set first, and schedule domain review before cohort expansion.
+

@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local Worker development. Never commit real values.
+OPENROUTER_API_KEY=
+SPOTTER_COACH_ACCESS_TOKEN=
+SPOTTER_COACH_MODEL=openai/gpt-4.1-nano

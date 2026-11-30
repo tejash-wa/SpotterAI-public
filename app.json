@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "SpotterAI",
+    "slug": "spotterai",
+    "version": "0.1.0",
+    "icon": "./assets/branding/spotterai-icon-foreground.png",
+    "orientation": "portrait",
+    "scheme": "spotterai",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ai.spotter.mobile",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "SpotterAI listens for short workout commands and form questions.",
+        "NSCameraUsageDescription": "SpotterAI uses the camera to identify gym equipment when you choose to scan it.",
+        "UIBackgroundModes": ["audio"]
+      }
+    },
+    "android": {
+      "package": "ai.spotter.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/spotterai-icon-foreground.png",
+        "backgroundColor": "#F6E4C6"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "./plugins/withLocalhostNetworkSecurity",
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true,
+          "enableBackgroundRecording": true,
+          "microphonePermission": "Allow SpotterAI to hear short workout commands."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SpotterAI to identify gym equipment."
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
+

@@ -1,0 +1,47 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'ai.spotter.speech'
+version = '0.1.0'
+
+def speechCache = new File(rootProject.projectDir.parentFile, '.build-tools/speech')
+def runtimeJar = new File(speechCache, 'runtime/classes.jar')
+def requiredSpeechFiles = [
+  runtimeJar,
+  new File(speechCache, 'runtime/jni/arm64-v8a/libsherpa-onnx-jni.so'),
+  new File(speechCache, 'assets/models/zipformer/encoder-epoch-99-avg-1.int8.onnx'),
+  new File(speechCache, 'assets/models/zipformer/decoder-epoch-99-avg-1.int8.onnx'),
+  new File(speechCache, 'assets/models/zipformer/joiner-epoch-99-avg-1.int8.onnx'),
+  new File(speechCache, 'assets/models/zipformer/tokens.txt'),
+  new File(speechCache, 'assets/models/sensevoice/model.int8.onnx'),
+  new File(speechCache, 'assets/models/sensevoice/tokens.txt'),
+  new File(speechCache, 'assets/models/vad/silero_vad.onnx'),
+  new File(speechCache, 'assets/models/kokoro/model.int8.onnx'),
+  new File(speechCache, 'assets/models/kokoro/voices.bin'),
+  new File(speechCache, 'assets/models/kokoro/tokens.txt'),
+  new File(speechCache, 'assets/models/kokoro/espeak-ng-data/phontab'),
+]
+if (requiredSpeechFiles.any { !it.isFile() }) {
+  throw new GradleException('Missing pinned speech assets; run scripts/prepare-speech-spike.ps1 before building SPT-2')
+}
+
+android {
+  namespace 'ai.spotter.speech'
+  defaultConfig {
+    minSdkVersion 24
+    versionCode 1
+    versionName '0.1.0'
+  }
+  sourceSets {
+    main {
+      assets.srcDirs += [new File(speechCache, 'assets')]
+      jniLibs.srcDirs += [new File(speechCache, 'runtime/jni')]
+    }
+  }
+}
+
+dependencies {
+  implementation files(runtimeJar)
+}

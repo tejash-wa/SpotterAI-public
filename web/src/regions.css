@@ -1,0 +1,4 @@
+.region-label{font-size:11px;font-weight:800;letter-spacing:1.3px;color:#9b785e;margin-bottom:10px}
+.region-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.region-chips button{border:1px solid #e3cdb5;border-radius:20px;background:#fff7ec;padding:8px 11px;color:#805b41;font-weight:700;font-size:12px}
+.region-chips button[aria-pressed="true"]{background:#df6c3a;border-color:#df6c3a;color:#fff}
