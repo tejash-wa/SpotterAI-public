@@ -13,7 +13,13 @@ const coachBaseUrl = process.env.SPOTTER_COACH_API_BASE_URL?.trim().replace(/\/+
 const coachToken = process.env.SPOTTER_COACH_ACCESS_TOKEN?.trim();
 const ttsSpeaker = process.env.SARVAM_TTS_SPEAKER?.trim() || 'simran_enhi_customer';
 const requestsByAddress = new Map();
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg' };
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.png': 'image/png', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8' };
+// SPT-39: Digital Asset Links let the `ai.spotter.web` Trusted Web Activity hide the URL bar.
+// The fingerprint is the public SHA-256 of the upload certificate; ANDROID_CERT_SHA256 (comma-separated) overrides it.
+const twaPackage = 'ai.spotter.web';
+const twaFingerprints = (process.env.ANDROID_CERT_SHA256?.trim() || '73:10:F5:48:A6:08:7F:75:6E:88:38:51:A3:11:EB:14:49:05:ED:8E:9F:05:EA:C1:D6:A6:2F:C3:2B:49:01:0B')
+  .split(',').map((value) => value.trim().toUpperCase()).filter(Boolean);
+const assetLinks = [{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: twaPackage, sha256_cert_fingerprints: twaFingerprints } }];
 const keyterms = ['pec fly', 'chest', 'shoulder', 'biceps', 'triceps', 'forearm', 'wrist', 'elbow', 'seated cable row', 'warm-up', 'set', 'rep', 'rest', 'SpotterAI'];
 
 function send(response, status, body, type = 'application/json; charset=utf-8') {
@@ -137,6 +143,7 @@ const server = http.createServer(async (request, response) => {
   if (request.method === 'GET' && url.pathname === '/api/config') return send(response, 200, {
     coachReady: Boolean(coachBaseUrl && coachToken), sttReady: Boolean(sarvamKey), ttsReady: Boolean(sarvamKey),
   });
+  if (request.method === 'GET' && url.pathname === '/.well-known/assetlinks.json') return send(response, 200, assetLinks);
   if (request.method === 'GET' && url.pathname === '/api/health') return send(response, 200, { status: 'ready' });
   if (request.method === 'POST' && url.pathname === '/api/coach') return coach(request, response);
   if (request.method === 'POST' && url.pathname === '/api/stt') return speechToText(request, response);

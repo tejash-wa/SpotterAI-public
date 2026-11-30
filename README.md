@@ -5,7 +5,7 @@
 First-timers in a busy gym often feel a lift in the wrong place, like the shoulders instead of the chest. Nobody is free to ask, and a phone screen is no help with your hands on the handles.
 
 - **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The landing page is at `/`, and the workout is at [`/app`](https://spotterai-1068305280706.asia-south1.run.app/app). Use Chrome; the mic needs HTTPS, which the live URL has.
-- **Android APK:** _coming soon_
+- **Android APK:** [v0.1.0 release](https://github.com/tejash-wa/SpotterAI-public/releases/tag/v0.1.0). The APK is a Trusted Web Activity: it opens the live web app full screen, so the phone needs Chrome installed and an internet connection. To build it yourself, see `scripts/build-twa.ps1`.
 - **Demo video:** _coming soon_
 
 ![SpotterAI landing page](docs/screenshots/landing.png)

@@ -104,6 +104,12 @@ foreach ($secret in $usedSecrets) {
     '--quiet') | Out-Null
 }
 
+# `gcloud run deploy --source` builds with the default compute service account, which needs
+# roles/run.builder in projects created after Cloud Build's default-account change (SPT-39).
+Write-Host "Granting $runtimeAccount roles/run.builder for source builds..."
+Invoke-Gcloud -Mutating -Arguments @('projects', 'add-iam-policy-binding', $ProjectId,
+  "--member=serviceAccount:$runtimeAccount", '--role=roles/run.builder', '--condition=None', '--quiet') | Out-Null
+
 $deployArgs = @(
   'run', 'deploy', $Service,
   '--source', $repoRoot,

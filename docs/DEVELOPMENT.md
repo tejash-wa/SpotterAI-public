@@ -54,6 +54,10 @@ The SPT-23 entry path opens the selected exercise in its own lesson. Seated pec 
 
 The current target is a verified vertical slice on a CMF Phone 1 running Android 16. After that gate passes, development moves directly into the complete product roadmap.
 
+### Android APK (SPT-39)
+
+The web app is an installable PWA, and `./scripts/build-twa.ps1` wraps it as a Trusted Web Activity (`ai.spotter.web`) signed with an upload keystore kept outside the repo. See `docs/VERIFICATION.md` (SPT-39) for the build, signing, and phone check.
+
 ## Current status
 
 - Repository phase: Expo 57 foundation built and verified on the CMF Phone 1

@@ -5,6 +5,11 @@ import { createRoot } from 'react-dom/client';
 const root = createRoot(document.getElementById('root')!);
 const route = window.location.pathname.replace(/\/+$/, '') || '/';
 
+// SPT-39: the service worker makes the app installable and keeps the shell and default cue offline.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => undefined); });
+}
+
 if (route === '/app') {
   void Promise.all([
     import('./VoiceWorkoutApp'),

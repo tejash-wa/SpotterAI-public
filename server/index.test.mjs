@@ -42,6 +42,20 @@ test('no-key backend starts and reports unavailable providers', async () => {
   } finally { child.kill(); }
 });
 
+test('serves Digital Asset Links for the ai.spotter.web TWA', async () => {
+  const fingerprint = 'AA:BB:CC';
+  const { child, base } = await app({ ANDROID_CERT_SHA256: ` ${fingerprint.toLowerCase()} ` });
+  try {
+    const response = await fetch(`${base}/.well-known/assetlinks.json`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^application\/json/);
+    assert.deepEqual(await response.json(), [{
+      relation: ['delegate_permission/common.handle_all_urls'],
+      target: { namespace: 'android_app', package_name: 'ai.spotter.web', sha256_cert_fingerprints: [fingerprint] },
+    }]);
+  } finally { child.kill(); }
+});
+
 test('backend forwards bounded coach, codemix STT, and MP3 TTS requests', async () => {
   const observed = [];
   const upstream = http.createServer(async (request, response) => {
