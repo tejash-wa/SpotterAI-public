@@ -1,138 +1,123 @@
 # SpotterAI demo video: script (3:00)
 
-Linear: SPT-41 (parent SPT-36). Submission due 2026-12-02.
+Linear: SPT-41 and SPT-48 (parent SPT-42). Submission due 2026-12-02. Rewritten on 2026-11-30 for the coach-brain build at `/`.
 
 **Legend**
-- **N** = narrator (you).
+- **N** = narrator (you, voice-over).
 - **U** = what you say to the phone.
-- **A** = what the app says.
-  - **[EXACT]** means the line is a fixed string in the code or the product brief. Check it against the real build.
-  - **[GENERATED]** means the coach model writes it, so real wording will differ. Replace it here and in `captions.srt` with what the app actually says.
-  - **[SFX]** is a sound, not speech.
+- **A** = what the app says. Every **A** line is the exact output of the brain for this script (traced on 2026-11-30 with demo history loaded). If you say something different, the app's answer may differ; the captions must follow what it actually says.
+- **[SCREEN]** = what the screen recording should show.
 - Times are targets at about 150 words per minute. Retime the captions after your edit.
-- Make no claims about accuracy or speed. Don't say "instant" or "accurate", and quote no milliseconds.
+- Make no claims about accuracy. You may say "no waiting for an AI to think", but quote no numbers unless you measured them on the phone.
 
-**Placeholders to fill before recording:** `[WEB_APP_URL]`, `[APK_URL]`, `[REPO_URL]`.
-
-**Check against the build.** The cue lines below follow the product brief. The code strings differ in places:
-- Opening cue at set start: the web code currently says "Move with control. You can end the set at any time."
-- Pain stop: the web code currently says "Stop this set and speak with the on-site trainer." The brief says "Put the weight down and check with the trainer on the floor." Use whichever the build says.
-- "Yes" reply: "Got it. I will remember that cue for a matching set." (web build).
-- "Did you feel it in your chest?" was not found in the code I read. Confirm it exists in the build.
+**Links:** web app https://spotterai-1068305280706.asia-south1.run.app · APK https://github.com/tejash-wa/SpotterAI-public/releases/tag/v0.1.0 · repo https://github.com/tejash-wa/SpotterAI-public
 
 ---
 
-## 0:00-0:20: The problem
+## 0:00–0:15 · The problem
 
 | Time | Who | Line |
 |---|---|---|
-| 0:00 | N | You're a beginner in an Indian gym. No trainer. Just a machine, and a guess. |
-| 0:06 | N | You feel it in your shoulder, not your chest, and you can't tell why. And with sweaty hands, typing is no help. |
-| 0:15 | N | So talk to it. This is SpotterAI. |
+| 0:00 | N | You're new to the gym. No trainer. You do the pec fly, and you feel it in your shoulder, not your chest. |
+| 0:08 | N | You don't know why, and mid-set you can't type. SpotterAI is a coach you talk to. |
 
-## 0:20-2:00: The live loop (seated pec fly)
+[SCREEN] Gym shot: you on the pec deck with earbuds in, or the app's first screen.
 
-| Time | Who | Line |
-|---|---|---|
-| 0:20 | N | Seated pec fly. I tap, and talk. |
-| 0:23 | U | "Start set." |
-| 0:25 | A [EXACT, verify] | "Move with control. You can end the set at any time." |
-| 0:30 | N | Mid-set, my shoulder is doing the work. |
-| 0:34 | U | "I feel it in my shoulder, not chest." |
-| 0:37 | A [SFX] | Short tick. |
-| 0:38 | A [GENERATED] | "Guide both handles through the same smooth arc, like closing two big doors." |
-| 0:44 | N | That tick means it heard me. Then one cue: where to feel it, one thing to focus on, and a picture to hold. Hinglish works too. |
-| 0:55 | U | "Done." |
-| 0:57 | A [EXACT, verify] | "Did you feel it in your chest?" |
-| 1:01 | U | "No." |
-| 1:03 | A [GENERATED, placeholder] | "Picture hugging a big tree. Keep your elbows softly bent, and bring the handles together in front of your chest." |
-| 1:12 | N | No repeat. New picture, new action. |
-| 1:18 | N | A few reps. I feel it. |
-| 1:21 | U | "Yes." |
-| 1:23 | A [EXACT, verify] | "Got it. I will remember that cue for a matching set." |
-| 1:28 | N | Saved on this phone. No account. Next set. |
-| 1:32 | U | "Start set." |
-| 1:34 | A [GENERATED: the saved cue, word for word] | Same text as the 1:03 line. |
-| 1:43 | N | Same words that worked. |
-| 1:46 | N | Now, something hurts. |
-| 1:50 | U | "Dard ho raha hai." (or "pain") |
-| 1:52 | A [EXACT, verify] | "Put the weight down and check with the trainer on the floor." |
-| 1:57 | N | It stops. No diagnosis. |
-
-Notes:
-- The 1:03 and 1:34 lines must be the same text. Copy the real 1:03 output into both the script and the captions.
-- If the app needs a second "Done" before "Yes", say it and trim the gap in the edit.
-- If the real No reply is two spoken parts (analogy, then action), caption both.
-
-## 2:00-2:40: How it works
-
-Show the app, then a plain slide: Tap to talk, Coach (server proxy), Three-layer cue, Local memory. No latency or accuracy numbers.
+## 0:15–0:35 · Pick the exercise by touch
 
 | Time | Who | Line |
 |---|---|---|
-| 2:00 | N | Here's what's under the hood. The mic opens only when I tap. |
-| 2:06 | N | Each cue is a three-layer chain. Movement stays internal. Only the focus and the analogy are spoken, so it stays short. |
-| 2:16 | N | The coach is a fast language model behind a server proxy, so no provider keys ship in the app. |
-| 2:25 | N | Each reply is checked against a shared schema before it's spoken. |
-| 2:31 | N | And your workout memory stays on this phone. |
+| 0:15 | N | It opens on your body. Chest, then middle chest, then the pec fly. |
+| 0:22 | N | Here's where you should feel it. And here's what happens when your shoulders roll forward: the work slides into the shoulder. |
 
-## 2:40-3:00: What's next and links
+[SCREEN] Tap **Chest** → **Middle chest** → **Seated pec fly**. Let the arms move once. Tap **Shoulders roll forward** and hold for two seconds on the red glow, then turn it off.
+
+## 0:35–0:55 · It remembers last time
 
 | Time | Who | Line |
 |---|---|---|
-| 2:40 | N | What's next: more exercises, iPhone after Android, and earbud control, which we're still researching. |
-| 2:49 | N | Try it: web app, APK and code, all linked below. SpotterAI. Say what you feel, and lift better. |
+| 0:35 | N | I start chest day. It already knows how my last one went. |
+| 0:39 | A | "Last chest day, you felt the seated pec fly in the back of the shoulder. Open with this fix from the first rep. Keep your shoulder blades pinned to the pad and stop when your hands meet. Like closing two big doors without leaning in. Go lighter on the first set: 25 kilos." |
 
-On-screen text from 2:49: `[WEB_APP_URL]` · `[APK_URL]` · `[REPO_URL]`
+[SCREEN] Before recording, tap **Load demo history** (cut it out). Tap **Start chest day**.
 
-About 330 spoken words including app lines, so it fits 3:00 with pauses. If a take runs long, cut the 0:44 line first.
+## 0:55–1:40 · Mid-set, it asks before it fixes
+
+| Time | Who | Line |
+|---|---|---|
+| 0:55 | U | Tap **Start set**. |
+| 0:56 | A | "Set started. Tap me if anything feels off." |
+| 1:00 | N | Mid-set, I tap and just say it. |
+| 1:03 | U | "Chest mein nahi, shoulder mein lag raha hai." |
+| 1:06 | A | "Do your shoulders lift off the pad when the handles meet?" |
+| 1:09 | U | "No." |
+| 1:10 | A | "On the way back, do your elbows go behind your body?" |
+| 1:13 | U | "Haan." |
+| 1:14 | A | "Open only until your elbows line up with your shoulders. Like opening your arms for a hug, not for a stretch." |
+| 1:21 | N | Like a spotter, it asks, narrows down the cause, and gives one fix I can use on the next rep. |
+| 1:27 | U | "Done, 30 kilo, 10 reps." |
+| 1:30 | A | "Did you feel it in your middle chest?" |
+| 1:32 | U | "Haan, chest mein." |
+| 1:34 | A | "Got it." |
+| 1:35 | N | Now it knows which fix works for me. |
+
+[SCREEN] Talk button, the transcript under **You**, the cue under **Coach**. The mic reopens by itself after each question, so you only tap once.
+
+## 1:40–1:52 · Pain stops everything
+
+| Time | Who | Line |
+|---|---|---|
+| 1:40 | U | Tap **Start set**, then tap Talk: "Dard ho raha hai." |
+| 1:44 | A | "Stop the set. Put the weight down and check with the trainer on the floor." |
+| 1:49 | N | Pain always stops the set. It never diagnoses. |
+
+## 1:52–2:15 · It plans the next session
+
+| Time | Who | Line |
+|---|---|---|
+| 1:52 | U | Tap **End workout**. |
+| 1:53 | A | "Here's your plan for next time. Seated pec fly: 3 sets of 10 to 12 reps at 30 kilos." |
+| 1:59 | N | And next chest day, it opens with what worked. |
+| 2:02 | U | Tap **Start chest day**. |
+| 2:03 | A | "This fix worked for you last time. Open only until your elbows line up with your shoulders. Like opening your arms for a hug, not for a stretch." |
+
+[SCREEN] The plan card, then the new briefing.
+
+## 2:15–2:45 · How it works
+
+| Time | Who | Line |
+|---|---|---|
+| 2:15 | N | Under the hood, the coach isn't a chatbot guessing every turn. It's a small brain: what each exercise should feel like, what usually goes wrong, and how to check. |
+| 2:25 | N | It combines that with your own history, so it answers right away, and every line is pre-recorded in a natural Indian voice. |
+| 2:33 | N | A language model only steps in for open questions, like "the machine's taken, what else?" Any model can plug in. The coaching, the memory and the safety rules stay ours. |
+
+[SCREEN] Optional: the architecture diagram from the README, or the `?debug` latency panel if your phone numbers are good.
+
+## 2:45–3:00 · Close
+
+| Time | Who | Line |
+|---|---|---|
+| 2:45 | N | Today it's chest, back pulls and a few machines. Next: more exercises, earbud taps over your music, and a trainer reviewing every cue. |
+| 2:54 | N | SpotterAI. Tap, say it, get one fix. Try it on the web or the APK. |
+
+[SCREEN] End card with the web URL, APK and repo links.
 
 ---
 
 ## Shot list
 
-| # | Time | Shot | Source |
-|---|---|---|---|
-| 1 | 0:00-0:20 | Gym floor, machines, an empty seat. Narrator over it. No strangers' faces. | Phone camera, steady |
-| 2 | 0:20-0:30 | App home, tap mic, say "start set". Cue text appears. | Screen recording |
-| 3 | 0:30-0:45 | Shoulder line, tick, cue card shows the spoken cue. | Screen recording |
-| 4 | 0:30-0:45 | Cutaway: you at the seated pec fly, hands on handles, phone propped in view. | Second phone or tripod |
-| 5 | 0:55-1:15 | "Done", question, "No", new cue. Status text visible. | Screen recording |
-| 6 | 1:18-1:30 | Cutaway of reps, then "Yes" and the memory confirmation. | Camera + screen |
-| 7 | 1:32-1:46 | Next set opens with the saved cue. Hold on the cue card; quick flash back to the earlier cue so viewers can compare. | Screen recording |
-| 8 | 1:46-2:00 | Say "dard ho raha hai". Set stops. Hold on the stop message. | Screen recording |
-| 9 | 2:00-2:40 | App screen, then the plain slide described above. | Screen + slide |
-| 10 | 2:40-3:00 | End card: SpotterAI plus the three links. | Slide |
+1. **Gym or room shot (0:00–0:15):** you on a pec deck (or any chair, miming the fly), earbuds in, phone on the seat.
+2. **Phone screen recording (0:15–2:15):** one continuous take is easiest. Use Android's screen recorder with **Media and microphone** so both your voice and the app's voice are captured.
+3. **Architecture (2:15–2:45):** README diagram, or a slow scroll of the body figure.
+4. **End card (2:45–3:00):** three links on a cream background.
 
 ## Recording checklist
 
-**Before**
-- [ ] Final build installed on the CMF Phone 1. Note the build SHA and web app URL.
-- [ ] Fill in `[WEB_APP_URL]`, `[APK_URL]`, `[REPO_URL]` here and on the end card.
-- [ ] Clear the app's saved memory so the first run starts clean. Do a dry run to confirm the saved cue repeats on the next set.
-- [ ] Network on and the coach proxy reachable.
-- [ ] Battery above 50%, free storage, screen timeout long, auto-brightness off.
-- [ ] Microphone permission granted.
-
-**Phone settings**
-- [ ] Do Not Disturb on. No pings, banners or calls.
-- [ ] Media volume about 70%: loud enough to capture, not clipping. Record a test clip and listen.
-- [ ] Close background apps.
-
-**Recorder**
-- [ ] Use the Android screen recorder (Quick Settings, Screen record). Choose **Device audio** (internal audio) so the app's voice is captured.
-- [ ] Choose "Device audio and microphone" only if you want your voice on the same file. If it can't capture internal audio while the mic is open, record your voice separately and sync it in the edit.
-- [ ] Record in portrait. Show touches if offered.
-
-**Takes**
-- [ ] **Quiet take:** quiet room or gym corner. Run the whole loop start to end.
-- [ ] **Gym-noise take:** at the machine with normal gym background. Same loop. Use it only if what the app heard matches what you said.
-- [ ] **Backup typed-input take:** if speech fails or mishears, type the same lines into the app's text input or manual controls and record that. Don't present typed input as speech.
-- [ ] Record the pain stop in its own take.
-- [ ] Record the narration separately in a quiet room, reading from this script.
-
-**After**
-- [ ] Replace every [GENERATED] line here and in `captions.srt` with what the app said. Retime the captions to your cut.
-- [ ] Check every [EXACT] line against the build.
-- [ ] Watch the full cut for banned claims: no accuracy or speed numbers.
-- [ ] Total length under 3:00. Export 1080p.
+- [ ] Open `https://spotterai-1068305280706.asia-south1.run.app/` in Chrome (or the APK) on the CMF Phone 1. Allow the mic once before you start.
+- [ ] Tap **Load demo history** before the take, so the briefing mentions last time. Do it again before each retake.
+- [ ] Turn on Do Not Disturb. Media volume at about 70%.
+- [ ] Record a quiet take first. Then, if you can, a take in the gym or with music in the background.
+- [ ] Speak each **U** line clearly, then pause. If it mishears, it says "Didn't catch that, say it again"; repeat yourself, then cut the miss in editing.
+- [ ] Don't play Spotify during the take: earbud taps go to the music app while it's playing.
+- [ ] Keep each take under four minutes so you can trim to 3:00.
+- [ ] Update `captions.srt` to the final timing, and check every **A** caption against what the app actually said.

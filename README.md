@@ -1,39 +1,67 @@
 # SpotterAI
 
-**A voice gym coach for beginners in Indian gyms.** Mid-set, you tap once, say what feels wrong in English or Hinglish, and hear one short cue you can use on the next rep.
+**A voice gym coach for beginners in Indian gyms.** Mid-set, you tap once, say what feels wrong in English or Hinglish, and hear one short fix you can use on the next rep.
 
 First-timers in a busy gym often feel a lift in the wrong place, like the shoulders instead of the chest. Nobody is free to ask, and a phone screen is no help with your hands on the handles.
 
-- **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The landing page is at `/`, and the workout is at [`/app`](https://spotterai-1068305280706.asia-south1.run.app/app). Use Chrome; the mic needs HTTPS, which the live URL has.
+- **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The coach opens at `/`, and the landing page is at [`/about`](https://spotterai-1068305280706.asia-south1.run.app/about). Use Chrome; the mic needs HTTPS, which the live URL has.
 - **Android APK:** [v0.1.0 release](https://github.com/tejash-wa/SpotterAI-public/releases/tag/v0.1.0). The APK is a Trusted Web Activity: it opens the live web app full screen, so the phone needs Chrome installed and an internet connection. To build it yourself, see `scripts/build-twa.ps1`.
 - **Demo video:** _coming soon_
 
-![SpotterAI landing page](docs/screenshots/landing.png)
+![SpotterAI coach: tap a muscle on the body figure](docs/screenshots/coach.png)
 
-## The loop
+## The journey
 
-The demo exercise is the **seated pec fly**.
+The demo exercise is the **seated pec fly**. Tap **Load demo history** first to see what the coach does with a past session.
 
-1. **Start.** Tap **Talk** and say "start set" (or "set shuru karo"). The set opens with a cue: the default cue, or the one that helped you last time.
-2. **Report.** Mid-set, tap and say what you feel, for example "I feel it in my shoulder, not chest" or "kandhe mein lag raha hai". If the app can't catch it twice, it shows tap chips (Shoulder, Arms, Back, Pain) instead.
-3. **Hear one fix.** The coach answers with a single spoken cue of about 20 words.
-4. **Finish.** Say "done" (or "ho gaya", "bas"). The app asks one question: *did you feel it in your chest?*
-5. **Remember.** A "yes" saves that cue as helpful, and your next set opens with it, even after a reload. A "no" keeps the same movement fix with a new analogy. A second "no" moves to a different fix.
-6. **Pain stops everything.** Say "pain" or "dard" at any point, even mid-request. The set stops, any pending cue is dropped, and you hear: *put the weight down and check with the trainer on the floor.*
+1. **Body figure.** Tap a muscle on the front or back figure, then a sub-region. You see the exercises that train it. Six exercises have knowledge packs: seated pec fly, bench press, incline and decline press, lat pulldown and seated cable row.
+2. **Pec fly SVG.** The exercise page shows an animated pec-fly figure. You can play it, pause it, or scrub it with a slider, and tap a fault to see where the pressure moves. It also lists the three hows (movement, position, mental cue), and has a **Start chest day** button.
+3. **Memory briefing.** Starting the day, the coach recalls last time: *"Last chest day, you felt the seated pec fly in the back of the shoulder."* It suggests a lighter first set or a warm-up set. When a fix is already known, it says to open with that fix.
+4. **Probe.** Mid-set, tap and say what you feel, for example "shoulder mein lag raha hai". The coach ranks the likely faults for that exercise and that spot, and asks one yes/no question: *"Do your shoulders lift off the pad when the handles meet?"*
+5. **Fix.** A "yes" earns that fault's fix, and the SVG highlights where the pressure moved. A "no" rules the fault out and moves to the next. A fault you confirmed before is fixed at once, without asking again.
+6. **Feel check.** Say "done" and the coach asks *"Did you feel it in your chest?"* The answer marks the set on or off target, and decides whether the fix is remembered as helpful.
+7. **Plan.** At the end of the workout, the coach speaks and shows the next session: sets, rep range and weight for each exercise. An off-target set lowers the weight or adds a light warm-up set. Clean sets at the top of the rep range add one machine step.
 
-![SpotterAI voice workout screen](docs/screenshots/app.png)
+**Pain stops everything.** Say "pain", "hurt" or "dard" at any point, even when speech recognition mishears it as "pane". The set stops, and you hear: *"Stop the set. Put the weight down and check with the trainer on the floor."*
 
 ## The three-layer cue
 
-Every form cue is built as a chain of three layers.
+Every fix in a knowledge pack is built as a chain of three layers.
 
-| Layer | Example | Spoken? |
+| Layer | Example (seated pec fly) | Spoken? |
 |---|---|---|
-| **Movement**: the mechanical fix, picked from a reviewed list for the exercise | `soft_elbows` | No, it stays internal |
-| **Focus**: where to put your attention | "Feel it in your chest. Keep the elbow shape quiet while the arms move inward." | Yes |
-| **Analogy**: a picture that makes it stick | "Like hugging a big barrel." | Yes |
+| **Movement**: the technique fault and its mechanical fix | `shoulders_roll_forward` | No, it stays internal and drives the SVG |
+| **Focus**: where to put your attention | "Keep your shoulder blades pinned to the pad and stop when your hands meet." | Yes |
+| **Analogy**: a picture that makes it stick | "Like closing two big doors without leaning in." | Yes |
 
-Beginners don't act on anatomy terms. So the movement name stays in the app, and only focus and analogy are spoken. The model can only choose a movement from the reviewed list for the exercise. The Worker rejects any output that names an unknown movement or pairs a focus with the wrong movement, and the app then plays a cached cue. See [`coachCueChain.ts`](src/domain/coachCueChain.ts) and its tests.
+Beginners don't act on anatomy terms. So the fault name stays in the app, and only focus and analogy are spoken. See the packs in [`src/brain/packs`](src/brain/packs).
+
+## How it works
+
+```
+tap ─▶ Chrome speech-to-text (en-IN)
+          │ transcript
+          ▼
+   parser (src/brain/parser.ts)          intent, exercise, body region, yes/no, numbers, pain
+          │ event
+          ▼
+   decide(event, state, memory)          src/brain: pure TypeScript, a few milliseconds
+          │   ├─ knowledge packs: faults, probes, fixes, load changes
+          │   └─ local memory (IndexedDB): confirmed faults, helpful fixes, last loads
+          ▼
+   say[] ─▶ pre-rendered voice clip       web/public/cues: 94 en-IN MP3s
+            (browser voice if a line has no clip)
+
+   open question only ─▶ "One second." ─▶ Node proxy /api/coach ─▶ coach Worker ─▶ OpenRouter
+```
+
+- **The brain decides.** Every probe, fix, feel check, briefing and plan comes from [`src/brain`](src/brain). Nothing is generated at run time, so the same words give the same answer, and there's no model latency. The brain has deterministic tests.
+- **Pre-rendered voice.** Each fixed line is an MP3 rendered once by [`scripts/render-cues.mjs`](scripts/render-cues.mjs) with a Google Chirp 3 HD Indian-English voice. Clips are decoded at start-up, so a reply begins within about 100 ms of the final transcript. The latency was measured on desktop, not yet on a phone in a gym.
+- **LLM only for open questions.** Speech the parser can't place goes to the coach Worker. That includes a question like "how many sets should a beginner do?". The Worker holds the OpenRouter key, checks an access token, allows 30 requests a minute, and validates both the request and the model's answer against shared schemas. The model is `deepseek/deepseek-v4.1-flash-1017`, set as a Worker variable.
+- **Local first.** Coach state and memory live in the browser's IndexedDB, with no account. Memory is validated against a schema when it loads.
+- **Hosting.** The live demo runs on Google Cloud Run (`asia-south1`) from this repo's `Dockerfile`. Secrets come from Secret Manager. See [`scripts/deploy-cloud-run.ps1`](scripts/deploy-cloud-run.ps1).
+
+The voice runtime is described in [`web/src/voice/README.md`](web/src/voice/README.md). The earlier single-exercise voice loop is still at `/app`. The repo also holds an earlier **Expo Android app** (`app/`, `modules/`), the native track for on-device speech and music ducking, which is not the hackathon demo. Its notes are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Run it locally
 
@@ -43,14 +71,14 @@ You need Docker, or Node.js 22.16+.
 docker compose up --build
 ```
 
-Open <http://localhost:3000> for the landing page and <http://localhost:3000/app> for the workout, in Chrome.
+Open <http://localhost:3000> in Chrome.
 
-**No-key path.** You need no `.env` file or API key. The workout uses the browser's speech recognition (`en-IN`) and voice, and shows **Coach offline · cached cues**. Set, rest, the pain stop, local save, cue memory and cached cues all still work.
+**No-key path.** You need no `.env` file or API key. The brain, the pre-rendered voice, Chrome speech recognition, memory, the plan and the pain stop all run without a provider. Only open questions need the coach Worker; without it, the coach says it didn't catch that.
 
 **Optional providers.** Copy `.env.example` to `.env` and fill in:
 
-- `SPOTTER_COACH_API_BASE_URL` and `SPOTTER_COACH_ACCESS_TOKEN`: a deployed coach Worker, for live model cues.
-- `SARVAM_API_KEY`: Sarvam speech-to-text and text-to-speech instead of browser speech.
+- `SPOTTER_COACH_API_BASE_URL` and `SPOTTER_COACH_ACCESS_TOKEN`: a deployed coach Worker, for open questions.
+- `SARVAM_API_KEY`: Sarvam speech for the older `/app` loop.
 
 Keys stay on the server and never enter the web bundle.
 
@@ -64,51 +92,28 @@ node server/index.mjs
 
 **Run your own coach Worker.** Copy `.dev.vars.example` to `.dev.vars`, add an OpenRouter key and an access token you make up, then run `npx wrangler dev`. To deploy, use `npm run coach:worker:deploy` with the same two secrets set by `wrangler secret put`.
 
+**Re-render the voice clips** (only needed after a pack changes): sign in with `gcloud`, set `CUES_GCP_PROJECT` to a project with Text-to-Speech enabled, and run `npm run cues:render`.
+
 **Checks:** `npm run verify` runs the docs check, type checks, the web build, lint and the unit tests.
-
-## Architecture
-
-```
-Browser (web/, Vite + React)
-  │  mic → browser speech or Sarvam STT
-  │  local command routing, felt-area chips, IndexedDB workout + cue memory
-  ▼
-Node proxy (server/index.mjs)        /api/coach  /api/stt  /api/tts  /api/config
-  │  holds the provider keys; serves the built web app
-  ▼
-Coach Worker (workers/coach, Cloudflare)
-  │  access token, 30 requests/min, 16 KiB request limit
-  │  validates the request and the model's answer against shared schemas
-  ▼
-OpenRouter → deepseek/deepseek-v4.1-flash-1017 (reasoning off)
-```
-
-- **Domain logic** ([`src/domain`](src/domain)): the workout state machine, the voice loop rules, the cue chain, outcome memory and the pain stop. It is plain TypeScript with no framework or provider code, and it has deterministic tests.
-- **Adapters** ([`src/ports`](src/ports)): speech, the coach and storage each sit behind a typed interface, so a provider can be swapped without touching the loop.
-- **Local first:** the workout and cue memory are saved in the browser. Nothing needs an account.
-- **The model is configuration.** `SPOTTER_COACH_MODEL` is a Worker variable. `GET /health` on the Worker reports the active model.
-- **Hosting:** the live demo runs on Google Cloud Run (`asia-south1`) from this repo's `Dockerfile`. Secrets come from Secret Manager. See [`scripts/deploy-cloud-run.ps1`](scripts/deploy-cloud-run.ps1).
-
-The repo also holds an earlier **Expo Android app** (`app/`, `modules/`), the native track for on-device speech and music ducking. It shares the same domain code but is not the hackathon demo. Its notes are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Safety and limits
 
-- **Not a medical device.** SpotterAI does not diagnose. A pain report stops the set and sends you to the trainer on the floor. A felt-area report is treated as what you felt, not as a diagnosis.
-- **One exercise.** Only the seated pec fly has reviewed cues. Other exercises are not coached.
-- **Cue quality is unproven.** Cues come from a reviewed list, but no qualified coach has signed off on them. Whether they help in a real gym has not been tested.
-- **Not measured in a gym.** Speech recognition accuracy in a noisy gym and real phone latency have not been measured. The loop trace in [docs/traces](docs/traces/SPT-34-loop-trace.md) used typed input and a stubbed mic.
+- **Not a medical device.** SpotterAI does not diagnose. A pain report stops the set and sends you to the trainer on the floor. A "likely fault" is a possibility to check with a yes/no question, not a diagnosis.
+- **Six exercises.** Only exercises with a knowledge pack are coached. Other muscles on the figure show "Coming soon".
+- **Cue quality is unproven.** The packs were written for this prototype, but no qualified coach has reviewed them. Whether the fixes help in a real gym has not been tested.
+- **Not measured in a gym.** Speech recognition accuracy in a noisy gym and real phone latency have not been measured.
 - **Open demo URL.** The live URL has no user login. Anyone with the link uses the demo's shared coach quota. That quota is rate-limited, and the secrets will be rotated after judging.
-- **Data.** When the coach is used, what you said and the area you reported go to the Worker and the model provider. With Sarvam set up, your recorded audio goes to Sarvam. Your workout history stays in the browser.
+- **Data.** Your workout history and coach memory stay in the browser. Chrome's speech recognition may send audio to Google. An open question sends its text to the Worker and the model provider.
 
 More detail: [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) and [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## What's next
 
-1. **More exercises.** Reviewed movement packs for the rest of chest day, then the other split days.
-2. **A real gym test.** Measure speech accuracy, time from tap to cue, and whether cues helped, on a mid-range Android phone.
+1. **More exercises.** Knowledge packs for the rest of each split day, starting with shoulders and arms.
+2. **A real gym test.** Measure speech accuracy, time from tap to fix, and whether fixes helped, on a mid-range Android phone.
 3. **On-device speech and music.** Finish the Android app so cues duck your music instead of stopping it, and work with patchy gym internet.
 4. **Real accounts.** Replace the shared demo token with per-install sign-in, then sync history across devices.
-5. **Coach review.** Have qualified trainers review every cue before it ships.
+5. **Coach review.** Have qualified trainers review every pack before it ships.
 
 ## Project docs
 

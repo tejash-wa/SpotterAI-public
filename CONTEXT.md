@@ -22,6 +22,8 @@ A user-observed piece of equipment associated with a canonical exercise and opti
 
 A tappable front/back figure whose regions let the user identify a muscle for exercise discovery or describe where work was felt. A region selection is a report of intent or sensation, not a diagnosis.
 
+On the web app the body map is the **anatomy home** (SPT-45): tapping a body area (the brain's `bodyAreas`) opens its sub-regions (`bodyRegions`), a sub-region lists its exercises, and an exercise opens a page with the movement demo, the three hows (movement, position, mental cue) and a **Start {area} day** button. A sub-region with no exercise pack yet shows "Coming soon".
+
 ## Exercise option
 
 A canonical exercise shown for a selected muscle, with its equipment requirement. An option does not assert that the equipment is present or free at the user's gym.
@@ -154,3 +156,26 @@ A meaningful change in workout state or relevant prior feedback at which the coa
 
 The smallest end-to-end Android experience that proves local persistence, cadence, real voice input/output, music ducking, and validated coaching responses on the target phone.
 
+## Coach brain
+
+The deterministic decision-maker behind every coach turn. It combines exercise knowledge packs with the user's coach memory to choose what to say, without a model call. A language model is consulted only for open questions or speech the brain cannot parse confidently.
+
+## Likely fault
+
+A technique cause that a knowledge pack links to where the user feels an exercise, such as "opening too far back" for a pec fly felt in the shoulder. Faults are ranked by the pack's base likelihood and the user's own history. A fault is a possibility to check, not a diagnosis.
+
+## Probe
+
+One yes/no question that checks a likely fault mid-set. "Yes" confirms the fault and earns its fix; "no" rules it out for that report and moves to the next fault. A fault the user confirmed before is fixed directly, without asking again.
+
+## Feel check
+
+The question after a set about whether the user felt the exercise in its target muscle. The answer marks the set on target or off and decides whether the fix just tried is remembered as helpful.
+
+## Session briefing
+
+What the coach says when a workout day starts: where the last session of that day went off, the fix to open with, and a lighter first set.
+
+## Session plan
+
+The sets, rep range and weight proposed for each exercise next time, derived from the last loads. An off-target set lowers the weight or adds a light activation set; clean sets at the top of the rep range add one machine step.

@@ -1,5 +1,9 @@
 # Open problems
 
+## Deterministic coach brain (SPT-43)
+
+The parser matches exact phrases from `bodyRegions[].spoken` and `pack.spoken` after light plural stemming; it has no fuzzy or phonetic matching, so recognizer errors outside the listed words fall to the LLM adapter as low confidence. Pain matching is deliberately over-inclusive ("no pain" and "ache" still stop the set). Spoken weights are whole kilos or decimals in digits; "saadhe" or "and a half" are not parsed. Hindi and English yes/no words overlap other meanings ("right shoulder", "ya"), so a probe answer that mixes a side and a body part may read as "yes". Fault ranking uses pack priors that a trainer has not reviewed, and the 28-day recency half-life is a guess. The 5 ms budget is measured on the development host only; it is unmeasured on the CMF Phone 1.
+
 ## Hackathon web slice
 
 **Deployed coach Worker rejects live cues (found 2026-11-30).** `deepseek/deepseek-v4.1-flash-1017` fills `spokenAnswer` on cue decisions and sometimes writes analogies over 13 words. Before this fix, `composeGroundedCoachDecision` rejected every live cue, 2 of 2 probes. The composer now ignores `spokenAnswer` on a cue, and the prompt asks for analogies of 10 words or fewer. The deployed Worker keeps the old behavior until `npm run coach:worker:deploy`. Until then, the web loop plays cached cues. Browser SpeechRecognition (en-IN) is now the default speech input. Its accuracy in a gym and on Android Chrome is unmeasured.

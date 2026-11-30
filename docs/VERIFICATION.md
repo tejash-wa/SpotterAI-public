@@ -1,5 +1,30 @@
 # Verification specification
 
+## SPT-43 deterministic coach brain gate
+
+`src/brain/engine.ts` implements the pure `decide(event, state, memory, now)` from the SPT-42 contract, using `parser.ts` (English and Hinglish intents, regions, exercises and loads), `ranking.ts` (prior × recency-weighted confirmed/ruled-out history), `memory.ts` and `planner.ts` (briefing and next-session plan). `npm run verify` runs `src/brain/parser.test.ts`, a table of utterances covering every intent, Hindi and English number words, and pain garbles, and `src/brain/engine.test.ts`. The engine test walks the chest-day slice from `demoMemory` step by step. The briefing names the back of the shoulder and offers a 25 kg first set. A report probes, "no" moves to the next fault and "yes" gives the fix. "Done" asks the target-region feel check, and an on-target answer remembers the fix. The plan steps up to 32.5 kg, and the next session opens with the remembered fix. A seated-row biceps report runs against a local fixture pack until SPT-44 ships one. Every spoken line must be a pack string, a `brainLines` entry or a filled `brainTemplates` shape, `dynamic` only when it contains digits, and cues stay within 25 words. Pain stops the set in every phase without touching memory. Inputs are deep-frozen to prove purity. A micro-benchmark asserts p99 under 5 ms per decision against 60 sessions of history; this is a host measurement, not a phone measurement.
+
+## SPT-48 integrated brain slice
+
+`/` is the coach: the anatomy figure (SPT-45) with the pec-fly movement view (SPT-46) and the voice dock (SPT-47), and every decision comes from the deterministic brain (SPT-43) over the knowledge packs (SPT-44). `/about` is the landing page and `/app` is the earlier single-exercise loop.
+
+On 2026-11-30, after `npm run verify` (243 tests), a desktop Chromium walkthrough on a 375 px viewport against the local production build confirmed:
+- chest → middle chest → seated pec fly in three taps;
+- a fault control moves the glow to the front of the shoulder;
+- with demo history loaded, starting chest day speaks "Last chest day, you felt the seated pec fly in the back of the shoulder."
+
+Typed turns through `?debug` then produced, in order:
+- the briefing, an exercise acknowledgement and the set start;
+- the shoulder report getting a probe; "no" moving to the next probe; "haan" giving the fix;
+- "done, 30 kilo 10 reps" getting the middle-chest feel check, and "yes chest" logging the set;
+- a seated-row biceps report getting a row probe;
+- "kandhe mein dard" stopping the set with the trainer line;
+- end workout producing a plan of pec fly 3 × 10–12 at 30 kg that opens with the elbow fix.
+
+Final transcript → first audio measured 0.1–17 ms per turn; this excludes speech recognition. Revision `spotterai-00004-b7r` serves `/`, `/about`, `/app`, the cue manifest (voice `en-IN-Chirp3-HD-Sulafat`, 94 lines) and asset links over HTTPS.
+
+Still open: the CMF Phone 1 run with a real microphone, recording speech end → first audio p50/p90 from the `?debug` panel over 10 reports; the earbud press with and without music playing; and whether the APK picks up the new build without clearing the service-worker cache.
+
 ## SPT-34 hackathon web gate
 
 **Loop acceptance (2026-11-30).** The seated-pec-fly loop rules live in `src/domain/pecFlyVoiceLoop.ts`, and `pecFlyVoiceLoop.test.ts` covers acceptance steps 1–7. Spoken cues are "Feel it in your chest." + content-pack focus + analogy, at most 25 words. The first still-off keeps the action with a new analogy, and the second changes the action. A reply that breaks these rules, and any coach or network failure, plays a cached cue instead. `docs/traces/SPT-34-loop-trace.md` records steps 1–8 in desktop Chromium against a local Worker and the live model. Repeat the trace on Android Chrome over HTTPS with a real microphone before claiming the phone loop.
@@ -13,6 +38,10 @@ On 2026-11-29, the local production build and localhost server smoke passed with
 Owner prerequisites: a GCP project with billing linked, a budget alert, `gcloud auth login`, and the `spotter-coach-access-token` secret (plus `sarvam-api-key` if speech is wanted) created in Secret Manager as described in the "Cloud Run deployment" section of `docs/DEVELOPMENT.md`. Then run `./scripts/deploy-cloud-run.ps1 -ProjectId <PROJECT_ID> -CoachApiBaseUrl <WORKER_URL> -DryRun`, review the printed commands, and rerun without `-DryRun`. Pass when the script reports `GET / -> 200` and `/api/config` returns `coachReady: true` over the `https://*.run.app` URL; the service shows region `asia-south1`, min instances 1, max instances 2, and unauthenticated invoker; `gcloud run services describe spotterai --region=asia-south1` lists the keys only as secret references, not values; and on the demo phone browser the mic permission prompt appears and one voice turn completes. Record the URL, revision, and build commit on SPT-36. Before submission, confirm the deployed revision matches the current `feat/SPT-34-hackathon-web` build.
 
 On 2026-11-30, the script parsed without errors in Windows PowerShell 5.1; the Google Cloud CLI is not installed in this shell, so no deploy, dry run, or URL check has run.
+
+## SPT-45 anatomy home gate
+
+`web/src/anatomy/model.test.ts` covers navigation (one level per back step, view flips to the side that shows a tapped area or sub-region), figure coverage (every region drawn on its contract side, every area tappable on each side it lists), and copy helpers. Run `npm run web:dev` and open `/anatomy.html` (a dev-only harness; the production build does not include it). At 360 px wide and at desktop width, confirm: the front/back toggle flips the figure; tapping chest opens a sheet with upper, middle and lower chest, highlighted on the figure; middle chest lists the seated pec fly with its machine; a sub-region with no pack shows "Coming soon"; the pec fly page shows the movement slot, the three hows each with **Hear it**, and **Start chest day**. Confirm the browser back button and Escape each step back one level and that focus returns to the tapped area. Reduced motion is CSS-only (`prefers-reduced-motion`) and was not checked on a device. 2026-11-30: passed in desktop Chromium at 360 × 760 and 1280 × 800; not yet checked on the CMF Phone 1 or inside the APK.
 
 ## SPT-37 landing page gate
 

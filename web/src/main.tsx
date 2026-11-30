@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 
-// `/app` is the voice workout; every other path is the landing page.
+// `/` is the coach (body figure + voice), `/about` the landing page, `/app` the earlier loop.
 // Each route loads only its own code and styles.
 const root = createRoot(document.getElementById('root')!);
 const route = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -11,6 +11,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 }
 
 if (route === '/app') {
+  // The earlier single-exercise voice loop, kept as a fallback.
   void Promise.all([
     import('./VoiceWorkoutApp'),
     import('./style.css'),
@@ -20,9 +21,15 @@ if (route === '/app') {
     document.title = 'SpotterAI · Workout';
     root.render(<VoiceWorkoutApp />);
   });
-} else {
+} else if (route === '/about') {
   void Promise.all([import('./landing/LandingPage'), import('./landing/landing.css')]).then(([{ LandingPage }]) => {
-    document.title = 'SpotterAI · Voice gym coach';
+    document.title = 'SpotterAI · About';
     root.render(<LandingPage />);
+  });
+} else {
+  // SPT-48: the body figure is the first screen; the deterministic coach runs underneath.
+  void import('./app/CoachApp').then(({ CoachApp }) => {
+    document.title = 'SpotterAI';
+    root.render(<CoachApp />);
   });
 }

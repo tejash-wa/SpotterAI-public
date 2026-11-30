@@ -20,6 +20,7 @@
     "coach:worker:check": "wrangler deploy --dry-run --outdir .tmp/worker-bundle",
     "coach:worker:deploy": "wrangler deploy",
     "model:bakeoff": "node --experimental-strip-types scripts/run-model-bakeoff.mjs",
+    "cues:render": "node --experimental-strip-types --no-warnings scripts/render-cues.mjs",
     "verify:docs": "node scripts/verify-docs.mjs",
     "verify": "npm run verify:docs && npm run typecheck && npm run web:typecheck && npm run web:build && npm run lint && npm run test"
   },

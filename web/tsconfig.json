@@ -16,5 +16,5 @@
     "exactOptionalPropertyTypes": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "vite.config.ts", "../src/domain", "../src/engine/workoutMachine.ts", "../src/engine/cadenceEstimator.ts"]
+  "include": ["src", "vite.config.ts", "../src/domain", "../src/brain", "../src/engine/workoutMachine.ts", "../src/engine/cadenceEstimator.ts"]
 }

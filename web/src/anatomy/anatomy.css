@@ -1,0 +1,101 @@
+/* SPT-45 anatomy home. Every rule is scoped under .anatomy so it can share a page with other screens. */
+.anatomy{
+  --a-bg:#f8f1e5; --a-card:#fffaf2; --a-line:#eadcca; --a-ink:#392a22; --a-soft:#836d5d;
+  --a-accent:#d96838; --a-accent-dark:#b9512a; --a-accent-tint:#f7cfb5; --a-body:#efe2d0; --a-body-line:#d9c3a8;
+  --a-muscle:#e8d3ba; --a-muscle-line:#c9a888;
+  min-height:100vh; min-height:100dvh; background:var(--a-bg); color:var(--a-ink);
+  font-family:'DM Sans',system-ui,Arial,sans-serif; position:relative; overflow-x:hidden;
+}
+.anatomy *{box-sizing:border-box}
+:where(.anatomy) button{font:inherit;color:inherit;cursor:pointer}
+.anatomy :focus-visible{outline:3px solid var(--a-accent);outline-offset:3px}
+.anatomy h1,.anatomy h2{font-family:Outfit,'DM Sans',system-ui,sans-serif;letter-spacing:-.5px;margin:0}
+.anatomy h1:focus,.anatomy h2:focus{outline:none}
+
+/* Home */
+.anatomy-home{max-width:560px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;align-items:center}
+.anatomy-header{width:100%;text-align:center}
+.anatomy-brand{margin:0 0 10px;font:800 18px Outfit,system-ui,sans-serif;letter-spacing:-.5px}
+.anatomy-brand span{color:var(--a-accent)}
+.anatomy-header h1{font-size:28px;line-height:1.1}
+.anatomy-hint{margin:6px 0 0;color:var(--a-soft);font-size:15px}
+
+.anatomy-flip{display:inline-flex;margin:14px 0 4px;padding:4px;border-radius:999px;background:#f0e3d0;border:1px solid var(--a-line)}
+.anatomy-flip button{min-width:88px;min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:700;color:#7a5a43}
+.anatomy-flip button[aria-pressed="true"]{background:var(--a-accent);color:#fff;box-shadow:0 3px 10px #d9683833}
+
+.anatomy-figure{width:100%;display:flex;justify-content:center}
+.anatomy-figure-svg{height:min(62vh,540px);width:auto;max-width:100%;overflow:visible;transition:height .25s ease}
+.sheet-open .anatomy-figure-svg{height:min(40vh,380px)}
+.anatomy-silhouette path{fill:var(--a-body);stroke:var(--a-body-line);stroke-width:1.5}
+.anatomy-area{cursor:pointer;outline:none}
+.anatomy-region path{fill:var(--a-muscle);stroke:var(--a-muscle-line);stroke-width:1.2;transition:fill .2s ease}
+/* Invisible wide stroke makes thin muscles easy to hit with a thumb. */
+.anatomy-hit path{fill:transparent;stroke:transparent;stroke-width:14;stroke-linejoin:round}
+.anatomy-area:hover .anatomy-region path{fill:var(--a-accent-tint)}
+.anatomy-area:focus-visible .anatomy-region path{fill:var(--a-accent-tint);stroke:var(--a-accent);stroke-width:2.5}
+.anatomy-region.tone-area path{fill:var(--a-accent-tint);stroke:var(--a-accent)}
+.anatomy-region.tone-selected path{fill:var(--a-accent);stroke:var(--a-accent-dark)}
+
+.anatomy-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;max-width:420px}
+.anatomy-chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #e3cdb5;background:#fff7ec;font-weight:700;color:#805b41}
+.anatomy-chips button:hover{border-color:var(--a-accent);color:var(--a-accent-dark)}
+
+/* Bottom sheet */
+.anatomy-scrim{position:fixed;inset:0;background:#2b1b1129;z-index:10}
+.anatomy-sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:560px;margin:0 auto;max-height:58vh;overflow-y:auto;
+  background:var(--a-card);border:1px solid var(--a-line);border-bottom:0;border-radius:22px 22px 0 0;padding:8px 16px 22px;
+  box-shadow:0 -12px 40px #6b45291f;animation:anatomy-rise .22s ease-out}
+@keyframes anatomy-rise{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.anatomy-sheet-top{display:flex;flex-direction:column;align-items:flex-start}
+.anatomy-grabber{align-self:center;width:40px;height:5px;border-radius:5px;background:#e3d2bd;margin:2px 0 6px}
+.anatomy-back{min-height:44px;border:0;background:transparent;padding:0 6px 0 0;font-weight:700;color:var(--a-accent-dark);display:inline-flex;align-items:center;gap:6px}
+.anatomy-sheet h2{font-size:26px;margin-top:2px}
+.anatomy-sheet-hint{margin:4px 0 12px;color:var(--a-soft)}
+.anatomy-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.anatomy-list button{width:100%;min-height:64px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;
+  text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--a-line);background:#fff}
+.anatomy-list button:hover{border-color:var(--a-accent)}
+.anatomy-list-name{font-weight:700;font-size:17px}
+.anatomy-list-meta{grid-row:2;color:var(--a-soft);font-size:14px}
+.anatomy-list-meta.is-soon{color:#a07a5c;font-style:italic}
+.anatomy-chevron{grid-row:1/span 2;grid-column:2;font-size:26px;color:var(--a-accent)}
+.anatomy-empty{margin-top:12px;padding:16px;border-radius:14px;background:#f7e7d5;border-left:4px solid var(--a-accent)}
+.anatomy-empty strong{font-family:Outfit,system-ui,sans-serif;font-size:18px}
+.anatomy-empty p{margin:6px 0 0;color:#6c5243}
+
+/* Exercise page */
+.anatomy-exercise{max-width:640px;margin:0 auto;padding:12px 16px 112px}
+.anatomy-exercise-head{margin:4px 0 14px}
+.anatomy-exercise-head h1{font-size:30px;line-height:1.1}
+.anatomy-exercise-head p{margin:4px 0 0;color:var(--a-soft);font-weight:600}
+.anatomy-movement{border-radius:18px;background:var(--a-card);border:1px solid var(--a-line);min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.anatomy-movement-empty{color:var(--a-soft);margin:0;padding:20px;text-align:center}
+.anatomy-hows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.anatomy-how{background:var(--a-card);border:1px solid var(--a-line);border-radius:16px;padding:14px 16px}
+.anatomy-how-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.anatomy-how h2{font-size:18px}
+.anatomy-how p,.anatomy-how ol{margin:8px 0 0;line-height:1.5;font-size:16px}
+.anatomy-how ol{padding-left:20px}
+.anatomy-how li+li{margin-top:4px}
+.anatomy-hear{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #e3cdb5;background:#fff7ec;font-weight:700;color:var(--a-accent-dark);white-space:nowrap}
+.anatomy-hear:hover{border-color:var(--a-accent)}
+.anatomy-note{font-size:13px;color:#9c7a62;margin:14px 2px 0;line-height:1.45}
+.anatomy-start{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--a-bg) 70%,#f8f1e500);display:flex;justify-content:center}
+.anatomy-primary{width:100%;max-width:608px;min-height:54px;border:0;border-radius:14px;background:var(--a-accent);color:#fff!important;
+  font-weight:800;font-size:17px;box-shadow:0 6px 16px #d968383a}
+.anatomy-primary:hover{background:var(--a-accent-dark)}
+
+@media (min-width:900px){
+  .anatomy-figure-svg{height:min(66vh,600px)}
+  .sheet-open .anatomy-figure-svg{height:min(66vh,600px)}
+  .anatomy-sheet{left:auto;right:max(24px,calc(50vw - 560px));bottom:24px;top:24px;max-height:none;width:400px;border-radius:22px;border-bottom:1px solid var(--a-line)}
+  .sheet-open .anatomy-home{transform:translateX(-160px)}
+  .anatomy-home{transition:transform .25s ease}
+  .anatomy-grabber{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .anatomy *,.anatomy *::before,.anatomy *::after{animation:none!important;transition:none!important}
+}

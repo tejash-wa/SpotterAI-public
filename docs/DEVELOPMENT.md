@@ -61,6 +61,7 @@ The web app is an installable PWA, and `./scripts/build-twa.ps1` wraps it as a T
 ## Current status
 
 - Repository phase: Expo 57 foundation built and verified on the CMF Phone 1
+- SPT-43 coach brain: `src/brain` decides each coach turn deterministically (parser, fault ranking, probe/fix flow, feel check, briefing, next-session plan) in under 5 ms on the host; it is not yet wired into the web or Android UI
 - Integration: SPT-2, SPT-3, SPT-4, SPT-15, SPT-16, SPT-17, SPT-18, and SPT-19 drafts merged into `validation-framework` on 2026-11-11 after `npm run verify`; their physical-device gates remain open, so `main` is unchanged
 - Current development: SPT-19 model-driven seated-row form response and next-set speak-or-silence path under verification; its physical coaching gate remains open
 - SPT-27 development: in-set form help accepts touch, speech, combined, correction, retry, typed fallback, and pain routing; physical Android acceptance remains open
@@ -72,6 +73,7 @@ The web app is an installable PWA, and `./scripts/build-twa.ps1` wraps it as a T
 - SPT-32 launcher identity: the user-supplied SpotterAI badge is retained as the source asset, with a separate transparent, adaptive-icon-safe foreground configured through Expo. The CMF Phone 1 / Android 16 launcher-search and recent-app surfaces rendered the complete badge without visible clipping on 2026-11-19.
 - Linear project: [SpotterAI](https://linear.app/bongulus-labs/project/spotterai-6a582fd7bed1)
 - Delivery map: [SpotterAI delivery wayfinder](https://linear.app/bongulus-labs/issue/SPT-1/spotterai-delivery-wayfinder)
+- SPT-42–48 coach brain: the app opens on a tappable body figure. A deterministic brain (knowledge packs plus local memory) decides every probe, fix, briefing and next-session plan in milliseconds, and speaks pre-rendered Indian-English clips. An LLM answers only open questions. Live on Cloud Run; the phone gate is open.
 - SPT-28 cue chain: form cues are reasoned as movement → focus → analogy, and only focus and analogy are spoken. One still-off outcome permits a new analogy; a second suppresses that action family. The provisional coach model is `deepseek/deepseek-v4.1-flash-1017` with reasoning off; the route is deployed and its authorized live/phone gates remain open.
 - Active ticket: [Connect a tapped muscle and exercise to its movement lesson](https://linear.app/bongulus-labs/issue/SPT-23/connect-a-tapped-muscle-and-exercise-to-its-movement-lesson)
 - Active model evaluation: [Choose the coaching model through a measured bake-off](https://linear.app/bongulus-labs/issue/SPT-3/choose-the-coaching-model-through-a-measured-bake-off)
