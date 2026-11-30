@@ -37,6 +37,8 @@ export interface AudioOut {
    */
   play(text: string, opts: { readonly dynamic: boolean; readonly onStart: (at: number) => void }): Promise<PlayResult>;
   stop(): void;
+  /** Optional: start fetching natural audio for a line that has no clip, so it is ready in time. */
+  prefetch?(text: string): void;
   /** Called from the tap gesture so autoplay policies allow later playback. */
   unlock(): void;
 }

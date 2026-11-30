@@ -34,11 +34,15 @@ test('no-key backend starts and reports unavailable providers', async () => {
   try {
     const config = await (await fetch(`${base}/api/config`)).json();
     assert.deepEqual(config, { coachReady: false, sttReady: false, ttsReady: false });
-    for (const route of ['coach', 'stt', 'tts']) {
+    for (const route of ['coach', 'stt']) {
       const response = await fetch(`${base}/api/${route}`, { method: 'POST', body: '{}' });
       assert.equal(response.status, 503);
       assert.equal((await response.json()).error, 'Key not set');
     }
+    // Without Sarvam, speech falls through to Google TTS; with no Google credentials it is unavailable.
+    const speech = await fetch(`${base}/api/tts`, { method: 'POST', body: JSON.stringify({ text: 'Go lighter on the first set: 25 kilos.' }) });
+    assert.equal(speech.status, 503);
+    assert.equal((await speech.json()).error, 'Speech playback unavailable');
   } finally { child.kill(); }
 });
 

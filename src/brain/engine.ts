@@ -57,7 +57,8 @@ export function createDecide(packs: readonly ExercisePack[]): Decide {
     const base = { ...state, exerciseId: pack.id, feltRegions: [...regions], ruledOut: [...ruledOut] };
     if (!top) {
       if (ruledOut.length > 0) {
-        return { action: 'ack', say: [...lead, line(brainLines.nothingLeft)], memory,
+        // Every known cause was ruled out: coach the basics and a lighter set rather than hand off.
+        return { action: 'cue', say: [...lead, line(brainLines.backToBasics), line(pack.how.mentalCue), line(brainLines.goLighter)], memory,
           state: { ...base, phase: resumePhase(state, memory), faultId: null }, show: showOf(pack.id, null) };
       }
       // The pack has no knowledge for this region: hand the open report to the LLM adapter.

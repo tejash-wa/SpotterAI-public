@@ -272,6 +272,9 @@ export class VoiceCoach {
     timing: { finalAt: number; speechEndAt: number | null; recorded: boolean }, keepGoing = false,
   ): Promise<void> {
     for (const line of lines) {
+      if (!this.ports.audio.hasClip(line.text)) this.ports.audio.prefetch?.(line.text);
+    }
+    for (const line of lines) {
       if (turn !== this.generation) return;
       this.update({ status: 'speaking', lastCue: line.text });
       const source = this.ports.audio.hasClip(line.text) ? 'clip' : 'synth';

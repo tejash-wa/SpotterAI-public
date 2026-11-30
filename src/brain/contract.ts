@@ -272,6 +272,9 @@ export const brainLines = {
   setStart: 'Set started. Tap me if anything feels off.',
   oneSec: 'One second.',
   nothingLeft: 'Ask the trainer on the floor to watch one rep.',
+  // When every known cause is ruled out: reset the basics instead of handing off.
+  backToBasics: 'None of those. Back to basics.',
+  goLighter: 'Go one step lighter next set.',
   // Added by SPT-43 (additive; existing keys unchanged).
   whichExercise: 'Which exercise are you on?',
   onTarget: "That's the right spot. Keep going.",

@@ -7,6 +7,7 @@ First-timers in a busy gym often feel a lift in the wrong place, like the should
 - **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The coach opens at `/`, and the landing page is at [`/about`](https://spotterai-1068305280706.asia-south1.run.app/about). Use Chrome; the mic needs HTTPS, which the live URL has.
 - **Android APK:** [v0.1.0 release](https://github.com/tejash-wa/SpotterAI-public/releases/tag/v0.1.0). The APK is a Trusted Web Activity: it opens the live web app full screen, so the phone needs Chrome installed and an internet connection. To build it yourself, see `scripts/build-twa.ps1`.
 - **Demo video:** _coming soon_
+- **Built during the hackathon:** about 7,800 lines across the coach brain, voice runtime, body figure, movement SVG and server. See [docs/HACKATHON.md](docs/HACKATHON.md) for the breakdown.
 
 ![SpotterAI coach: tap a muscle on the body figure](docs/screenshots/coach.png)
 
@@ -18,7 +19,7 @@ The demo exercise is the **seated pec fly**. Tap **Load demo history** first to 
 2. **Pec fly SVG.** The exercise page shows an animated pec-fly figure. You can play it, pause it, or scrub it with a slider, and tap a fault to see where the pressure moves. It also lists the three hows (movement, position, mental cue), and has a **Start chest day** button.
 3. **Memory briefing.** Starting the day, the coach recalls last time: *"Last chest day, you felt the seated pec fly in the back of the shoulder."* It suggests a lighter first set or a warm-up set. When a fix is already known, it says to open with that fix.
 4. **Probe.** Mid-set, tap and say what you feel, for example "shoulder mein lag raha hai". The coach ranks the likely faults for that exercise and that spot, and asks one yes/no question: *"Do your shoulders lift off the pad when the handles meet?"*
-5. **Fix.** A "yes" earns that fault's fix, and the SVG highlights where the pressure moved. A "no" rules the fault out and moves to the next. A fault you confirmed before is fixed at once, without asking again.
+5. **Fix.** A "yes" earns that fault's fix, and the SVG highlights where the pressure moved. A "no" rules the fault out and moves to the next. A fault you confirmed before is fixed at once, without asking again. If every likely fault is ruled out, the coach goes back to basics: it repeats the exercise's mental cue and suggests one step lighter next set.
 6. **Feel check.** Say "done" and the coach asks *"Did you feel it in your chest?"* The answer marks the set on or off target, and decides whether the fix is remembered as helpful.
 7. **Plan.** At the end of the workout, the coach speaks and shows the next session: sets, rep range and weight for each exercise. An off-target set lowers the weight or adds a light warm-up set. Clean sets at the top of the rep range add one machine step.
 
@@ -49,14 +50,15 @@ tap ─▶ Chrome speech-to-text (en-IN)
           │   ├─ knowledge packs: faults, probes, fixes, load changes
           │   └─ local memory (IndexedDB): confirmed faults, helpful fixes, last loads
           ▼
-   say[] ─▶ pre-rendered voice clip       web/public/cues: 94 en-IN MP3s
-            (browser voice if a line has no clip)
+   say[] ─▶ pre-rendered voice clip       web/public/cues: 96 en-IN MP3s
+            lines with numbers or LLM replies ─▶ /api/tts, same Google voice
+            (browser voice if neither is available)
 
    open question only ─▶ "One second." ─▶ Node proxy /api/coach ─▶ coach Worker ─▶ OpenRouter
 ```
 
 - **The brain decides.** Every probe, fix, feel check, briefing and plan comes from [`src/brain`](src/brain). Nothing is generated at run time, so the same words give the same answer, and there's no model latency. The brain has deterministic tests.
-- **Pre-rendered voice.** Each fixed line is an MP3 rendered once by [`scripts/render-cues.mjs`](scripts/render-cues.mjs) with a Google Chirp 3 HD Indian-English voice. Clips are decoded at start-up, so a reply begins within about 100 ms of the final transcript. The latency was measured on desktop, not yet on a phone in a gym.
+- **Pre-rendered voice.** Each fixed line is an MP3 rendered once by [`scripts/render-cues.mjs`](scripts/render-cues.mjs) with a Google Chirp 3 HD Indian-English voice. Clips are decoded at start-up, so a reply begins within about 100 ms of the final transcript. The latency was measured on desktop, not yet on a phone in a gym. Lines that can't be pre-rendered, like ones with weights and rep counts, go to the server's `/api/tts`. It speaks them with Google Text-to-Speech in the same voice, and caches the result.
 - **LLM only for open questions.** Speech the parser can't place goes to the coach Worker. That includes a question like "how many sets should a beginner do?". The Worker holds the OpenRouter key, checks an access token, allows 30 requests a minute, and validates both the request and the model's answer against shared schemas. The model is `deepseek/deepseek-v4.1-flash-1017`, set as a Worker variable.
 - **Local first.** Coach state and memory live in the browser's IndexedDB, with no account. Memory is validated against a schema when it loads.
 - **Hosting.** The live demo runs on Google Cloud Run (`asia-south1`) from this repo's `Dockerfile`. Secrets come from Secret Manager. See [`scripts/deploy-cloud-run.ps1`](scripts/deploy-cloud-run.ps1).
@@ -103,7 +105,7 @@ node server/index.mjs
 - **Cue quality is unproven.** The packs were written for this prototype, but no qualified coach has reviewed them. Whether the fixes help in a real gym has not been tested.
 - **Not measured in a gym.** Speech recognition accuracy in a noisy gym and real phone latency have not been measured.
 - **Open demo URL.** The live URL has no user login. Anyone with the link uses the demo's shared coach quota. That quota is rate-limited, and the secrets will be rotated after judging.
-- **Data.** Your workout history and coach memory stay in the browser. Chrome's speech recognition may send audio to Google. An open question sends its text to the Worker and the model provider.
+- **Data.** Your workout history and coach memory stay in the browser. Chrome's speech recognition may send audio to Google. An open question sends its text to the Worker and the model provider. A spoken line without a clip goes to Google Text-to-Speech as text; that line is the coach's reply, not what you said.
 
 More detail: [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) and [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
@@ -117,7 +119,7 @@ More detail: [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) and [docs/VERIFICATI
 
 ## Project docs
 
-[Product](docs/PRODUCT.md) · [Roadmap](docs/ROADMAP.md) · [Glossary](CONTEXT.md) · [Architecture decisions](docs/adr/) · [Verification](docs/VERIFICATION.md) · [Open problems](docs/OPEN_PROBLEMS.md) · [Model bake-off](docs/MODEL_BAKEOFF.md) · [Development notes](docs/DEVELOPMENT.md) · [Demo script](docs/demo/VIDEO_SCRIPT.md)
+[Product](docs/PRODUCT.md) · [Roadmap](docs/ROADMAP.md) · [Glossary](CONTEXT.md) · [Architecture decisions](docs/adr/) · [Verification](docs/VERIFICATION.md) · [Open problems](docs/OPEN_PROBLEMS.md) · [Model bake-off](docs/MODEL_BAKEOFF.md) · [Development notes](docs/DEVELOPMENT.md) · [Built during the hackathon](docs/HACKATHON.md)
 
 ## Licence
 

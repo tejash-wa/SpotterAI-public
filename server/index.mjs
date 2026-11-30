@@ -116,8 +116,50 @@ async function speechToText(request, response) {
   finally { timeout.done(); }
 }
 
+// Natural voice for lines that are not pre-rendered (numbers, LLM replies): Google Cloud
+// Text-to-Speech with the same voice as the clips. On Cloud Run the token comes from the
+// metadata server; locally set GOOGLE_TTS_ACCESS_TOKEN. Results are cached in memory.
+const googleVoice = process.env.SPOTTER_TTS_VOICE?.trim() || 'en-IN-Chirp3-HD-Sulafat';
+const googleTtsCache = new Map();
+let googleToken = { value: process.env.GOOGLE_TTS_ACCESS_TOKEN?.trim() || null, expiresAt: Number.POSITIVE_INFINITY };
+async function googleAccessToken() {
+  if (googleToken.value && Date.now() < googleToken.expiresAt - 60_000) return googleToken.value;
+  const reply = await fetch('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', {
+    headers: { 'Metadata-Flavor': 'Google' }, signal: AbortSignal.timeout(1_500),
+  });
+  if (!reply.ok) throw new Error('No Google credentials');
+  const body = await reply.json();
+  googleToken = { value: body.access_token, expiresAt: Date.now() + body.expires_in * 1_000 };
+  return googleToken.value;
+}
+async function googleSpeech(text) {
+  const cached = googleTtsCache.get(text);
+  if (cached) return cached;
+  const token = await googleAccessToken();
+  const reply = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+    method: 'POST', signal: AbortSignal.timeout(6_000),
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ input: { text }, voice: { languageCode: 'en-IN', name: googleVoice }, audioConfig: { audioEncoding: 'MP3', speakingRate: 1.05 } }),
+  });
+  if (!reply.ok) throw new Error(`Google TTS ${reply.status}`);
+  const audio = Buffer.from((await reply.json()).audioContent, 'base64');
+  if (googleTtsCache.size >= 300) googleTtsCache.delete(googleTtsCache.keys().next().value);
+  googleTtsCache.set(text, audio);
+  return audio;
+}
+
 async function textToSpeech(request, response) {
-  if (!sarvamKey) return send(response, 503, { error: 'Key not set' });
+  if (!sarvamKey) {
+    if (rateLimited(request, 'tts', 30)) return send(response, 429, { error: 'Too many speech requests' });
+    let input;
+    try { input = await readJson(request, 2_048); } catch { return send(response, 400, { error: 'Invalid request' }); }
+    if (typeof input?.text !== 'string' || !input.text.trim() || input.text.length > 500) return send(response, 400, { error: 'Invalid request' });
+    try {
+      const audio = await googleSpeech(input.text.trim());
+      response.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      return response.end(audio);
+    } catch { return send(response, 503, { error: 'Speech playback unavailable' }); }
+  }
   if (rateLimited(request, 'tts', 20)) return send(response, 429, { error: 'Too many speech requests' });
   let input;
   try { input = await readJson(request, 2_048); } catch { return send(response, 400, { error: 'Invalid request' }); }

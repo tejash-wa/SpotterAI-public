@@ -203,13 +203,13 @@ describe('the chest-day slice', () => {
 const inSet: CoachState = { ...initialCoachState, phase: 'in_set', sessionId: 's', area: 'chest', exerciseId: 'seated-pec-fly', setNumber: 1 };
 
 describe('decisions', () => {
-  test('no on every fault ends with the trainer line', () => {
+  test('no on every fault resets the basics instead of handing off', () => {
     const shoulderFaults = seatedPecFly.faults.filter((fault) => fault.feltRegions.includes('shoulders.front')).length;
     const { decisions } = run([
       { name: 'report', event: { type: 'utterance', text: 'feeling it in my shoulder' }, check: (d) => expect(d.action).toBe('probe') },
       ...Array.from({ length: shoulderFaults - 1 }, () => (
         { name: 'no', event: { type: 'utterance', text: 'no' } as const, check: (d: BrainDecision) => expect(d.action).toBe('probe') })),
-      { name: 'no', event: { type: 'utterance', text: 'no' }, check: (d) => expect(d.say).toEqual([{ text: brainLines.nothingLeft, dynamic: false }]) },
+      { name: 'no', event: { type: 'utterance', text: 'no' }, check: (d) => expect(d.say.map(({ text }) => text)).toEqual([brainLines.backToBasics, seatedPecFly.how.mentalCue, brainLines.goLighter]) },
     ], inSet, emptyMemory);
     expect(decisions[shoulderFaults]?.state).toMatchObject({ phase: 'in_set', faultId: null });
   });

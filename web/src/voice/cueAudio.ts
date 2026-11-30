@@ -75,9 +75,35 @@ export class CueAudio implements AudioOut {
     this.finish = null;
   }
 
-  play(text: string, opts: { readonly dynamic: boolean; readonly onStart: (at: number) => void }): Promise<PlayResult> {
+  private readonly pending = new Map<string, Promise<AudioBuffer | null>>();
+
+  /** Fetches the same natural voice from the server for a line without a clip (numbers, LLM replies). */
+  prefetch(text: string): void { void this.serverVoice(text); }
+
+  private serverVoice(text: string): Promise<AudioBuffer | null> {
+    const key = text.trim();
+    if (this.buffers.has(key)) return Promise.resolve(this.buffers.get(key)!);
+    const existing = this.pending.get(key);
+    if (existing) return existing;
+    const task = (async () => {
+      try {
+        const reply = await fetch('/api/tts', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: key, languageCode: 'en-IN' }), signal: AbortSignal.timeout(3_000),
+        });
+        if (!reply.ok) return null;
+        const decoded = await this.ensureContext().decodeAudioData(await reply.arrayBuffer());
+        this.buffers.set(key, decoded);
+        return decoded;
+      } catch { return null; } finally { this.pending.delete(key); }
+    })();
+    this.pending.set(key, task);
+    return task;
+  }
+
+  async play(text: string, opts: { readonly dynamic: boolean; readonly onStart: (at: number) => void }): Promise<PlayResult> {
     this.stop();
-    const buffer = this.buffers.get(text.trim());
+    const buffer = this.buffers.get(text.trim()) ?? (typeof fetch === 'undefined' ? null : await this.serverVoice(text));
     if (buffer && this.context) return this.playBuffer(this.context, buffer, opts.onStart);
     return this.synthesize(text, opts.onStart);
   }
