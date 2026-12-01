@@ -20,7 +20,7 @@ These checks cover the data only. Until SPT-51 registers a figure, an SVG-backed
 
 ## SPT-48 integrated brain slice
 
-`/` is the coach: the anatomy figure (SPT-45) with the pec-fly movement view (SPT-46) and the voice dock (SPT-47), and every decision comes from the deterministic brain (SPT-43) over the knowledge packs (SPT-44). `/about` is the landing page and `/app` is the earlier single-exercise loop.
+`/` is the coach: the anatomy figure (SPT-45) with the pec-fly movement view (SPT-46) and the voice dock (SPT-47), and every decision comes from the deterministic brain (SPT-43) over the knowledge packs (SPT-44). `/about` is the landing page. Since 2026-12-01 `/app` also serves the coach, because the installed APK opens `/app`; the earlier single-exercise loop moved to `/classic`.
 
 On 2026-11-30, after `npm run verify` (243 tests), a desktop Chromium walkthrough on a 375 px viewport against the local production build confirmed:
 - chest → middle chest → seated pec fly in three taps;

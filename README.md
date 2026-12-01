@@ -4,7 +4,7 @@
 
 First-timers in a busy gym often feel a lift in the wrong place, like the shoulders instead of the chest. Nobody is free to ask, and a phone screen is no help with your hands on the handles.
 
-- **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The coach opens at `/`, and the landing page is at [`/about`](https://spotterai-1068305280706.asia-south1.run.app/about). Use Chrome; the mic needs HTTPS, which the live URL has.
+- **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The coach opens at `/` (and `/app`), and the landing page is at [`/about`](https://spotterai-1068305280706.asia-south1.run.app/about). Use Chrome; the mic needs HTTPS, which the live URL has.
 - **Android APK:** [v0.1.0 release](https://github.com/tejash-wa/SpotterAI-public/releases/tag/v0.1.0). The APK is a Trusted Web Activity: it opens the live web app full screen, so the phone needs Chrome installed and an internet connection. To build it yourself, see `scripts/build-twa.ps1`.
 - **Demo video:** <https://youtu.be/vjyPaRZJXmM>
 - **Built during the hackathon:** about 12,000 lines across the coach brain, voice runtime, body figure, movement SVGs and server. See [docs/HACKATHON.md](docs/HACKATHON.md) for the breakdown.
@@ -63,7 +63,7 @@ tap ─▶ Chrome speech-to-text (en-IN)
 - **Local first.** Coach state and memory live in the browser's IndexedDB, with no account. Memory is validated against a schema when it loads.
 - **Hosting.** The live demo runs on Google Cloud Run (`asia-south1`) from this repo's `Dockerfile`. Secrets come from Secret Manager. See [`scripts/deploy-cloud-run.ps1`](scripts/deploy-cloud-run.ps1).
 
-The voice runtime is described in [`web/src/voice/README.md`](web/src/voice/README.md). The earlier single-exercise voice loop is still at `/app`. The repo also holds an earlier **Expo Android app** (`app/`, `modules/`), the native track for on-device speech and music ducking, which is not the hackathon demo. Its notes are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+The voice runtime is described in [`web/src/voice/README.md`](web/src/voice/README.md). `/app` also serves the coach, because that is the page the APK opens. The earlier single-exercise voice loop is at `/classic`. The repo also holds an earlier **Expo Android app** (`app/`, `modules/`), the native track for on-device speech and music ducking, which is not the hackathon demo. Its notes are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Run it locally
 
@@ -80,7 +80,7 @@ Open <http://localhost:3000> in Chrome.
 **Optional providers.** Copy `.env.example` to `.env` and fill in:
 
 - `SPOTTER_COACH_API_BASE_URL` and `SPOTTER_COACH_ACCESS_TOKEN`: a deployed coach Worker, for open questions.
-- `SARVAM_API_KEY`: Sarvam speech for the older `/app` loop.
+- `SARVAM_API_KEY`: Sarvam speech for the older `/classic` loop.
 
 Keys stay on the server and never enter the web bundle.
 

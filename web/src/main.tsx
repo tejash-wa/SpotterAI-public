@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 
-// `/` is the coach (body figure + voice), `/about` the landing page, `/app` the earlier loop.
+// `/` and `/app` are the coach (body figure + voice); the installed APK opens `/app`.
+// `/about` is the landing page and `/classic` the earlier single-exercise loop.
 // Each route loads only its own code and styles.
 const root = createRoot(document.getElementById('root')!);
 const route = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -10,7 +11,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => undefined); });
 }
 
-if (route === '/app') {
+if (route === '/classic') {
   // The earlier single-exercise voice loop, kept as a fallback.
   void Promise.all([
     import('./VoiceWorkoutApp'),
