@@ -1,0 +1,20 @@
+/* Lower-body movement views (SPT-52). Builds on ../movement.css; every selector is scoped under .mv. */
+.mv .lv-torso { fill: none; stroke-width: 30; stroke-linecap: round; }
+.mv .lv-thigh { stroke-width: 22; }
+.mv .lv-upper { stroke-width: 15; }
+.mv .mv-shoe { stroke: var(--mv-ink); stroke-linejoin: round; }
+.mv .lv-pad-line { stroke: #6f5a4b; stroke-width: 14; }
+.mv .lv-sled { stroke-width: 10; }
+.mv .lv-plate-line { stroke: #8d7b69; stroke-width: 9; }
+.mv .lv-plate { fill: #cbbba8; stroke: #8d7b69; stroke-width: 4; }
+.mv .lv-bar-end { fill: #8d7b69; }
+.mv .lv-roller { fill: #6f5a4b; stroke: #4a3428; stroke-width: 2; }
+.mv .lv-weight rect { fill: #4a3428; }
+.mv .mv-ghost path { fill: none; stroke: #2f6b45; stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; }
+
+.mv .lv-inset rect { fill: #fffaf2; stroke: var(--mv-line); stroke-width: 1.5; }
+.mv .lv-inset text { font: 700 9px 'DM Sans', system-ui, sans-serif; fill: var(--mv-muted); text-anchor: middle; }
+.mv .lv-inset-leg { fill: none; stroke: #6e5848; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.mv .lv-inset-ghost { fill: none; stroke: #2f6b45; stroke-width: 2; stroke-dasharray: 4 3; stroke-linecap: round; }
+.mv .lv-inset-knee { fill: var(--mv-skin); stroke: var(--mv-skin-edge); stroke-width: 1.5; }
+.mv .lv-inset-knee-in { fill: var(--mv-fault); stroke: #8f2119; }

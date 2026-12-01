@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { movementControlIds, packById, regionIds, type ExercisePack } from '../../../src/brain/index.ts';
+import { movementSvgControls, packById, regionIds, type ExercisePack } from '../../../src/brain/index.ts';
 import { controlsForFaults, glowFor, glowSpots, movementFaults } from './glow.ts';
 import { cycleForPhase, pecFlyPose, phaseAtCycle, project } from './pose.ts';
 
@@ -45,8 +45,8 @@ describe('pecFlyPose', () => {
     expect(pecFlyPose(1, ['wrists_bend', 'wrists_bend'])).toEqual(pecFlyPose(1, ['wrists_bend']));
   });
 
-  it('bends the pose for every movement control', () => {
-    for (const control of movementControlIds) {
+  it('bends the pose for every pec-fly control', () => {
+    for (const control of movementSvgControls.pec_fly) {
       const phase = control === 'elbows_behind_body' ? 0 : 1;
       expect(pecFlyPose(phase, [control]), control).not.toEqual(pecFlyPose(phase));
     }

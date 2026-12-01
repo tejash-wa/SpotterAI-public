@@ -141,15 +141,12 @@ export function LandingPage() {
         <section className="lp-section" aria-labelledby="get-title">
           <h2 id="get-title">Watch it, get it</h2>
           <div className="lp-video">
-            {landingLinks.videoEmbed ? (
-              <iframe
-                src={landingLinks.videoEmbed}
-                title="SpotterAI demo video"
-                loading="lazy"
-                allow="encrypted-media; picture-in-picture"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
+            {landingLinks.video ? (
+              <a className="lp-video-link" href={landingLinks.video.url} target="_blank" rel="noopener noreferrer"
+                aria-label="Watch the SpotterAI demo video on YouTube (opens in a new tab)">
+                <img src={landingLinks.video.thumbnail} alt="SpotterAI demo video thumbnail" loading="lazy" />
+                <span className="lp-video-play" aria-hidden="true" />
+              </a>
             ) : (
               <p className="lp-video-placeholder">Demo video coming soon</p>
             )}

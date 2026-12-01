@@ -65,9 +65,37 @@ export type LoadAdjust = z.infer<typeof LoadAdjustSchema>;
 export const movementControlIds = [
   'elbows_drop', 'elbows_behind_body', 'shoulders_roll_forward', 'shoulder_blades_lift',
   'wrists_bend', 'torso_lean_back', 'pull_with_hands',
+  // SPT-49+: controls for the wider exercise set.
+  'elbows_flare', 'elbows_forward', 'momentum_swing', 'shrug_shoulders', 'lower_back_arches',
+  'back_rounds', 'knees_cave', 'heels_lift', 'hips_lift_off', 'partial_range', 'lock_out_hard', 'lean_forward',
 ] as const;
 export const MovementControlIdSchema = z.enum(movementControlIds);
 export type MovementControlId = z.infer<typeof MovementControlIdSchema>;
+
+/**
+ * Interactive movement SVGs and the mistake controls each one can draw. A pack that uses
+ * an SVG may only give its faults `visual.control` values from that SVG's list.
+ */
+export const movementSvgControls = {
+  pec_fly: ['elbows_drop', 'elbows_behind_body', 'shoulders_roll_forward', 'shoulder_blades_lift', 'pull_with_hands'],
+  // Upper body (SPT-51)
+  lat_pulldown: ['torso_lean_back', 'pull_with_hands', 'shrug_shoulders', 'partial_range'],
+  seated_row: ['torso_lean_back', 'pull_with_hands', 'shrug_shoulders', 'back_rounds'],
+  bench_press: ['elbows_flare', 'shoulder_blades_lift', 'lower_back_arches', 'partial_range'],
+  shoulder_press: ['lower_back_arches', 'elbows_flare', 'shrug_shoulders', 'partial_range'],
+  lateral_raise: ['momentum_swing', 'shrug_shoulders', 'wrists_bend', 'partial_range'],
+  biceps_curl: ['momentum_swing', 'elbows_forward', 'wrists_bend', 'partial_range'],
+  triceps_pushdown: ['elbows_flare', 'elbows_forward', 'lean_forward', 'partial_range'],
+  // Lower body (SPT-52)
+  leg_press: ['knees_cave', 'hips_lift_off', 'partial_range', 'lock_out_hard'],
+  leg_extension: ['momentum_swing', 'hips_lift_off', 'partial_range', 'lock_out_hard'],
+  leg_curl: ['hips_lift_off', 'momentum_swing', 'partial_range'],
+  squat: ['knees_cave', 'heels_lift', 'back_rounds', 'lean_forward'],
+  hip_thrust: ['lower_back_arches', 'knees_cave', 'partial_range'],
+} as const satisfies Record<string, readonly (typeof movementControlIds)[number][]>;
+export type MovementSvgId = keyof typeof movementSvgControls;
+export const movementSvgIds = Object.keys(movementSvgControls) as [MovementSvgId, ...MovementSvgId[]];
+export const MovementSvgIdSchema = z.enum(movementSvgIds);
 
 export const FaultSchema = z.strictObject({
   id: z.string().regex(/^[a-z][a-z0-9_]*$/),
@@ -107,7 +135,7 @@ export const ExercisePackSchema = z.strictObject({
   }),
   faults: z.array(FaultSchema),
   /** The interactive movement SVG to show, if one exists. */
-  movementSvg: z.enum(['pec_fly']).nullable(),
+  movementSvg: MovementSvgIdSchema.nullable(),
   loading: z.strictObject({
     unit: z.literal('kg'),
     /** Smallest weight jump on this machine. */

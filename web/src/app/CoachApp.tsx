@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-import { bodyAreas, demoMemory, packById, type SessionPlan } from '../../../src/brain/index.ts';
+import { bodyAreas, demoMemory, exercisesForArea, packById, type AreaId, type ExercisePack, type SessionPlan } from '../../../src/brain/index.ts';
 import { AnatomyHome } from '../anatomy/AnatomyHome';
 import '../anatomy/anatomy.css';
 import { MovementView } from '../movement/MovementView';
@@ -12,7 +12,15 @@ import './coachApp.css';
 // dock and session controls sit underneath. Every decision comes from the
 // deterministic brain inside VoiceCoach; this file only wires screens to it.
 
-const { coach, ready } = createBrowserVoiceCoach();
+const { coach, audio, ready } = createBrowserVoiceCoach();
+
+/** Every line an exercise can speak, so its clips are decoded before the user needs them. */
+function packLines(pack: ExercisePack): string[] {
+  return [pack.how.movement, ...pack.how.position, pack.how.mentalCue,
+    ...pack.faults.flatMap((fault) => [fault.probe, fault.fix.focus, fault.fix.analogy])];
+}
+const warmPack = (exerciseId: string) => { const pack = packById(exerciseId); if (pack) packLines(pack).forEach((line) => audio.prefetch(line)); };
+const warmArea = (area: AreaId) => exercisesForArea(area).forEach((pack) => warmPack(pack.id));
 const debug = new URLSearchParams(window.location.search).has('debug');
 // `?debug` shows the latency panel and exposes the coach so turns can be typed from the console.
 if (debug) (window as unknown as { __coach?: typeof coach }).__coach = coach;
@@ -68,8 +76,8 @@ export function CoachApp() {
     <div className="coach-app">
       <AnatomyHome
         onSpeak={(text) => { void coach.say(text); }}
-        onStartSession={(area) => { void coach.startSession(area); }}
-        onSelectExercise={(exerciseId) => { if (sessionActive) void coach.send({ type: 'select_exercise', exerciseId }); }}
+        onStartSession={(area) => { warmArea(area); void coach.startSession(area); }}
+        onSelectExercise={(exerciseId) => { warmPack(exerciseId); if (sessionActive) void coach.send({ type: 'select_exercise', exerciseId }); }}
         renderMovement={(exerciseId) => {
           const fault = highlightFor(exerciseId);
           return <MovementView exerciseId={exerciseId} {...(fault ? { highlightFaultId: fault } : {})} />;

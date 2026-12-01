@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { bodyRegions, packById, type ExercisePack, type RegionId } from '../../../src/brain/index.ts';
 import { controlsForFaults, glowFor, glowSpots, movementFaults } from './glow.ts';
 import { PecFlyFigure } from './PecFlyFigure.tsx';
+import { movementRegistry } from './registry.ts';
 import { cycleForPhase, pecFlyPose, phaseAtCycle, showcasePhase } from './pose.ts';
 import './movement.css';
 
@@ -34,7 +35,10 @@ function usePrefersReducedMotion(): boolean {
 export function MovementView({ exerciseId, highlightFaultId }: MovementViewProps) {
   const pack = packById(exerciseId);
   if (!pack || pack.movementSvg === null) return null;
-  return <PecFlyMovement key={pack.id} pack={pack} highlightFaultId={highlightFaultId} />;
+  if (pack.movementSvg === 'pec_fly') return <PecFlyMovement key={pack.id} pack={pack} highlightFaultId={highlightFaultId} />;
+  // Other exercises come from the registry (SPT-51 upper body, SPT-52 lower body).
+  const Figure = movementRegistry[pack.movementSvg];
+  return Figure ? <Figure key={pack.id} pack={pack} highlightFaultId={highlightFaultId} /> : null;
 }
 
 const regionNames = (regions: readonly RegionId[]) => regions.map((region) => bodyRegions[region].name).join(', ');
@@ -147,5 +151,5 @@ function PecFlyMovement({ pack, highlightFaultId }: { readonly pack: ExercisePac
 
 function showcaseCycle(pack: ExercisePack, faultId: string): number {
   const [control] = controlsForFaults(pack, [faultId]);
-  return cycleForPhase(control ? showcasePhase[control] : 0.5);
+  return cycleForPhase(control ? showcasePhase[control] ?? 0.5 : 0.5);
 }

@@ -73,8 +73,8 @@ const neutral = (): Modifiers => ({
 
 const add = (a: Point3, b: Point3): Point3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
 
-/** How each movement control bends the pose. Exhaustive so a new control id fails typecheck. */
-const controlEffects: Record<MovementControlId, (m: Modifiers) => void> = {
+/** How each pec-fly control bends the pose (only the pec_fly controls apply here). */
+const controlEffects: Partial<Record<MovementControlId, (m: Modifiers) => void>> = {
   elbows_drop: (m) => { m.armDropDeg = 38; },
   elbows_behind_body: (m) => { m.openSweepDeg = -42; },
   shoulders_roll_forward: (m) => {
@@ -94,7 +94,7 @@ const controlEffects: Record<MovementControlId, (m: Modifiers) => void> = {
 };
 
 /** The phase at which each control's fault is easiest to see, for paused views. */
-export const showcasePhase: Record<MovementControlId, number> = {
+export const showcasePhase: Partial<Record<MovementControlId, number>> = {
   elbows_drop: 0.5,
   elbows_behind_body: 0,
   shoulders_roll_forward: 1,
@@ -142,7 +142,7 @@ const clamp01 = (value: number) => (Number.isFinite(value) ? Math.min(1, Math.ma
 export function pecFlyPose(phase: number, controls: Iterable<MovementControlId> = []): PecFlyPose {
   const p = clamp01(phase);
   const m = neutral();
-  for (const control of new Set(controls)) controlEffects[control](m);
+  for (const control of new Set(controls)) controlEffects[control]?.(m);
 
   const rightShoulder = add({ x: figure.shoulderHalfWidth, y: 0, z: 0 }, m.shoulder);
   const leftShoulder = { ...rightShoulder, x: -rightShoulder.x };

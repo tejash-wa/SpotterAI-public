@@ -157,7 +157,17 @@ body { margin: 0; min-width: 320px; background: var(--lp-cream); }
   margin-top: 20px; max-width: 760px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
   background: #efe3d1; border: 1px dashed #cdb79c; display: grid; place-items: center;
 }
-.lp-video iframe { width: 100%; height: 100%; border: 0; }
+.lp-video-link { position: relative; display: block; width: 100%; height: 100%; }
+.lp-video-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-video-play {
+  position: absolute; left: 50%; top: 50%; width: 72px; height: 50px; transform: translate(-50%, -50%);
+  border-radius: 14px; background: #e8692ce6; box-shadow: 0 6px 18px #0004; transition: transform .15s ease;
+}
+.lp-video-play::after {
+  content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%);
+  border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff;
+}
+.lp-video-link:hover .lp-video-play, .lp-video-link:focus-visible .lp-video-play { transform: translate(-50%, -50%) scale(1.08); }
 .lp-video-placeholder { color: var(--lp-muted); font-weight: 700; }
 .lp-get { display: grid; gap: 10px; }
 .lp-get .lp-button { width: 100%; }

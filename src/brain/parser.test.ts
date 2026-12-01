@@ -25,6 +25,18 @@ const cases: readonly Case[] = [
   { text: 'my shoulders and biceps', intent: 'report', regions: ['shoulders.front', 'biceps'] },
   { text: 'doing seated row, feeling it in my biceps', intent: 'report', exerciseId: 'seated-cable-row', regions: ['biceps'] },
   { text: 'chest fly', intent: 'select_exercise', exerciseId: 'seated-pec-fly', regions: [] },
+  // SPT-50 upper-body packs: longer exercise names win over shorter ones and region words.
+  { text: 'doing lateral raise, feeling it in my traps', intent: 'report', exerciseId: 'lateral-raise', regions: ['upper_back'] },
+  { text: 'shoulder press, feeling it in my lower back', intent: 'report', exerciseId: 'dumbbell-shoulder-press', regions: ['lower_back'] },
+  { text: 'hammer curl', intent: 'select_exercise', exerciseId: 'hammer-curl', regions: [] },
+  { text: 'wrist curl', intent: 'select_exercise', exerciseId: 'wrist-curl', regions: [] },
+  { text: 'doing curls, feeling it in my forearm', intent: 'report', exerciseId: 'dumbbell-curl', regions: ['forearms'] },
+  { text: 'reverse pec deck', intent: 'select_exercise', exerciseId: 'reverse-pec-deck', regions: [] },
+  { text: 'cable lateral raise', intent: 'select_exercise', exerciseId: 'cable-lateral-raise', regions: [] },
+  { text: 'tricep pushdown, feeling it in my shoulder', intent: 'report', exerciseId: 'triceps-pushdown', regions: ['shoulders.front'] },
+  { text: 'back extension', intent: 'select_exercise', exerciseId: 'back-extension', regions: [] },
+  { text: 'low to high cable fly', intent: 'select_exercise', exerciseId: 'low-to-high-cable-fly', regions: [] },
+  { text: 'cable crossover', intent: 'select_exercise', exerciseId: 'high-to-low-cable-crossover', regions: [] },
   // Numbers.
   { text: '30 kilo 10 reps', intent: 'log_load', weightKg: 30, reps: 10 },
   { text: 'tees kilo', intent: 'log_load', weightKg: 30, reps: null },

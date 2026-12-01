@@ -40,3 +40,6 @@
 @media (min-width: 900px) {
   .coach-app .anatomy-sheet { bottom: calc(var(--dock-h, 0px) + 16px); }
 }
+
+/* Leave room for the dock and the anatomy "Start … day" bar so nothing is stuck underneath. */
+.coach-app { padding-bottom: calc(var(--dock-h, 210px) + 96px); }

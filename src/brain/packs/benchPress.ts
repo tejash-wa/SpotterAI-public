@@ -1,6 +1,6 @@
 import { ExercisePackSchema, type ExercisePack } from '../contract.ts';
 
-// Middle chest, voice-only. Prototype wording until a trainer reviews it.
+// Middle chest, with the bench_press movement SVG (SPT-50). Prototype wording until a trainer reviews it.
 export const benchPress: ExercisePack = ExercisePackSchema.parse({
   id: 'bench-press',
   name: 'Flat bench press',
@@ -29,6 +29,7 @@ export const benchPress: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Your arms should make an arrow shape, not a T.',
       },
       loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'elbows_flare', pressureMovesTo: ['shoulders.front'] },
     },
     {
       id: 'shoulders_lift_off_bench',
@@ -41,9 +42,36 @@ export const benchPress: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like keeping your back glued to a wall while you push.',
       },
       loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'shoulder_blades_lift', pressureMovesTo: ['shoulders.front', 'triceps'] },
+    },
+    {
+      id: 'lower_back_arches',
+      name: 'Lower back arches high',
+      feltRegions: ['lower_back'],
+      prior: 0.35,
+      probe: 'Do your hips or lower back lift up as you press?',
+      fix: {
+        focus: 'Keep your hips on the bench and feet flat; arch only a little.',
+        analogy: 'Like a small bridge, not a rainbow.',
+      },
+      loadAdjust: { kind: 'reduce_percent', percent: 15 },
+      visual: { control: 'lower_back_arches', pressureMovesTo: ['lower_back'] },
+    },
+    {
+      id: 'half_reps',
+      name: 'Stopping halfway down',
+      feltRegions: ['triceps', 'shoulders.front'],
+      prior: 0.3,
+      probe: 'Does the bar stop well above your chest on most reps?',
+      fix: {
+        focus: 'Lower the bar slowly until it lightly touches your mid-chest.',
+        analogy: 'Like placing an egg on your chest, not dropping it.',
+      },
+      loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'partial_range', pressureMovesTo: ['triceps'] },
     },
   ],
-  movementSvg: null,
+  movementSvg: 'bench_press',
   loading: { unit: 'kg', stepKg: 2.5, repRange: [8, 12], sets: 3 },
   status: 'prototype',
   sources: [{ title: 'ACE Exercise Library: Chest press (barbell)', url: 'https://www.acefitness.org/resources/everyone/exercise-library/5/chest-press/' }],

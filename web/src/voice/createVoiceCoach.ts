@@ -1,6 +1,6 @@
 // Wires VoiceCoach to the real browser: Chrome recognition, pre-rendered clips,
 // IndexedDB, the `/api/coach` fallback and earbud keys.
-import type { AreaId, Decide } from '../../../src/brain/index.ts';
+import { brainLines, type AreaId, type Decide } from '../../../src/brain/index.ts';
 import { createChromeRecognizer } from './chromeRecognizer.ts';
 import { createCoachClient } from './coachClient.ts';
 import { CueAudio } from './cueAudio.ts';
@@ -36,6 +36,7 @@ export function createBrowserVoiceCoach(options: { decide?: Decide; defaultArea?
     ...(options.decide ? { decide: options.decide } : {}),
     ...(options.defaultArea ? { defaultArea: options.defaultArea } : {}),
   });
-  const ready = Promise.all([coach.init(), audio.preload()]).then(([, clips]) => clips);
+  // Warm only the coach's fixed lines at start; exercise lines are warmed when opened.
+  const ready = Promise.all([coach.init(), audio.preload(Object.values(brainLines))]).then(([, clips]) => clips);
   return { coach, audio, ready };
 }

@@ -6,8 +6,8 @@ First-timers in a busy gym often feel a lift in the wrong place, like the should
 
 - **Live demo:** <https://spotterai-1068305280706.asia-south1.run.app>. The coach opens at `/`, and the landing page is at [`/about`](https://spotterai-1068305280706.asia-south1.run.app/about). Use Chrome; the mic needs HTTPS, which the live URL has.
 - **Android APK:** [v0.1.0 release](https://github.com/tejash-wa/SpotterAI-public/releases/tag/v0.1.0). The APK is a Trusted Web Activity: it opens the live web app full screen, so the phone needs Chrome installed and an internet connection. To build it yourself, see `scripts/build-twa.ps1`.
-- **Demo video:** _coming soon_
-- **Built during the hackathon:** about 7,800 lines across the coach brain, voice runtime, body figure, movement SVG and server. See [docs/HACKATHON.md](docs/HACKATHON.md) for the breakdown.
+- **Demo video:** <https://youtu.be/vjyPaRZJXmM>
+- **Built during the hackathon:** about 12,000 lines across the coach brain, voice runtime, body figure, movement SVGs and server. See [docs/HACKATHON.md](docs/HACKATHON.md) for the breakdown.
 
 ![SpotterAI coach: tap a muscle on the body figure](docs/screenshots/coach.png)
 
@@ -15,8 +15,8 @@ First-timers in a busy gym often feel a lift in the wrong place, like the should
 
 The demo exercise is the **seated pec fly**. Tap **Load demo history** first to see what the coach does with a past session.
 
-1. **Body figure.** Tap a muscle on the front or back figure, then a sub-region. You see the exercises that train it. Six exercises have knowledge packs: seated pec fly, bench press, incline and decline press, lat pulldown and seated cable row.
-2. **Pec fly SVG.** The exercise page shows an animated pec-fly figure. You can play it, pause it, or scrub it with a slider, and tap a fault to see where the pressure moves. It also lists the three hows (movement, position, mental cue), and has a **Start chest day** button.
+1. **Body figure.** Tap any muscle on the front or back figure, then a sub-region. You see the two to four exercises that train it. There are 33 exercises in all, each with its own knowledge pack, covering chest, back, shoulders, arms, legs and core.
+2. **Pec fly SVG.** The exercise page shows an animated pec-fly figure. You can play it, pause it, or scrub it with a slider, and tap a fault to see where the pressure moves. Thirteen exercises have a movement figure like this, including lat pulldown, shoulder press, squat and hip thrust. It also lists the three hows (movement, position, mental cue), and has a **Start chest day** button.
 3. **Memory briefing.** Starting the day, the coach recalls last time: *"Last chest day, you felt the seated pec fly in the back of the shoulder."* It suggests a lighter first set or a warm-up set. When a fix is already known, it says to open with that fix.
 4. **Probe.** Mid-set, tap and say what you feel, for example "shoulder mein lag raha hai". The coach ranks the likely faults for that exercise and that spot, and asks one yes/no question: *"Do your shoulders lift off the pad when the handles meet?"*
 5. **Fix.** A "yes" earns that fault's fix, and the SVG highlights where the pressure moved. A "no" rules the fault out and moves to the next. A fault you confirmed before is fixed at once, without asking again. If every likely fault is ruled out, the coach goes back to basics: it repeats the exercise's mental cue and suggests one step lighter next set.
@@ -50,7 +50,7 @@ tap ─▶ Chrome speech-to-text (en-IN)
           │   ├─ knowledge packs: faults, probes, fixes, load changes
           │   └─ local memory (IndexedDB): confirmed faults, helpful fixes, last loads
           ▼
-   say[] ─▶ pre-rendered voice clip       web/public/cues: 96 en-IN MP3s
+   say[] ─▶ pre-rendered voice clip       web/public/cues: 442 en-IN MP3s
             lines with numbers or LLM replies ─▶ /api/tts, same Google voice
             (browser voice if neither is available)
 
@@ -58,7 +58,7 @@ tap ─▶ Chrome speech-to-text (en-IN)
 ```
 
 - **The brain decides.** Every probe, fix, feel check, briefing and plan comes from [`src/brain`](src/brain). Nothing is generated at run time, so the same words give the same answer, and there's no model latency. The brain has deterministic tests.
-- **Pre-rendered voice.** Each fixed line is an MP3 rendered once by [`scripts/render-cues.mjs`](scripts/render-cues.mjs) with a Google Chirp 3 HD Indian-English voice. Clips are decoded at start-up, so a reply begins within about 100 ms of the final transcript. The latency was measured on desktop, not yet on a phone in a gym. Lines that can't be pre-rendered, like ones with weights and rep counts, go to the server's `/api/tts`. It speaks them with Google Text-to-Speech in the same voice, and caches the result.
+- **Pre-rendered voice.** Each fixed line is an MP3 rendered once by [`scripts/render-cues.mjs`](scripts/render-cues.mjs) with a Google Chirp 3 HD Indian-English voice. The coach's fixed lines are decoded at start-up, and an exercise's lines when you open it, so a reply begins within about 100 ms of the final transcript. Any other clip loads when it's needed. The latency was measured on desktop, not yet on a phone in a gym. Lines that can't be pre-rendered, like ones with weights and rep counts, go to the server's `/api/tts`. It speaks them with Google Text-to-Speech in the same voice, and caches the result.
 - **LLM only for open questions.** Speech the parser can't place goes to the coach Worker. That includes a question like "how many sets should a beginner do?". The Worker holds the OpenRouter key, checks an access token, allows 30 requests a minute, and validates both the request and the model's answer against shared schemas. The model is `deepseek/deepseek-v4.1-flash-1017`, set as a Worker variable.
 - **Local first.** Coach state and memory live in the browser's IndexedDB, with no account. Memory is validated against a schema when it loads.
 - **Hosting.** The live demo runs on Google Cloud Run (`asia-south1`) from this repo's `Dockerfile`. Secrets come from Secret Manager. See [`scripts/deploy-cloud-run.ps1`](scripts/deploy-cloud-run.ps1).
@@ -101,7 +101,7 @@ node server/index.mjs
 ## Safety and limits
 
 - **Not a medical device.** SpotterAI does not diagnose. A pain report stops the set and sends you to the trainer on the floor. A "likely fault" is a possibility to check with a yes/no question, not a diagnosis.
-- **Six exercises.** Only exercises with a knowledge pack are coached. Other muscles on the figure show "Coming soon".
+- **33 exercises.** Only exercises with a knowledge pack are coached. Every body region has two to four, but a gym's other machines are not covered yet.
 - **Cue quality is unproven.** The packs were written for this prototype, but no qualified coach has reviewed them. Whether the fixes help in a real gym has not been tested.
 - **Not measured in a gym.** Speech recognition accuracy in a noisy gym and real phone latency have not been measured.
 - **Open demo URL.** The live URL has no user login. Anyone with the link uses the demo's shared coach quota. That quota is rate-limited, and the secrets will be rotated after judging.
@@ -111,7 +111,7 @@ More detail: [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) and [docs/VERIFICATI
 
 ## What's next
 
-1. **More exercises.** Knowledge packs for the rest of each split day, starting with shoulders and arms.
+1. **More exercises and figures.** Packs for more machines and free weights, and a movement figure for every exercise that has a pack.
 2. **A real gym test.** Measure speech accuracy, time from tap to fix, and whether fixes helped, on a mid-range Android phone.
 3. **On-device speech and music.** Finish the Android app so cues duck your music instead of stopping it, and work with patchy gym internet.
 4. **Real accounts.** Replace the shared demo token with per-install sign-in, then sync history across devices.

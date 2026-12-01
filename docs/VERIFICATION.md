@@ -4,6 +4,20 @@
 
 `src/brain/engine.ts` implements the pure `decide(event, state, memory, now)` from the SPT-42 contract, using `parser.ts` (English and Hinglish intents, regions, exercises and loads), `ranking.ts` (prior × recency-weighted confirmed/ruled-out history), `memory.ts` and `planner.ts` (briefing and next-session plan). `npm run verify` runs `src/brain/parser.test.ts`, a table of utterances covering every intent, Hindi and English number words, and pain garbles, and `src/brain/engine.test.ts`. The engine test walks the chest-day slice from `demoMemory` step by step. The briefing names the back of the shoulder and offers a 25 kg first set. A report probes, "no" moves to the next fault and "yes" gives the fix. "Done" asks the target-region feel check, and an on-target answer remembers the fix. The plan steps up to 32.5 kg, and the next session opens with the remembered fix. A seated-row biceps report runs against a local fixture pack until SPT-44 ships one. Every spoken line must be a pack string, a `brainLines` entry or a filled `brainTemplates` shape, `dynamic` only when it contains digits, and cues stay within 25 words. Pain stops the set in every phase without touching memory. Inputs are deep-frozen to prove purity. A micro-benchmark asserts p99 under 5 ms per decision against 60 sessions of history; this is a host measurement, not a phone measurement.
 
+## SPT-50 upper-body knowledge packs
+
+`src/brain/packs/` holds 22 upper-body packs. Every chest, shoulder, arm and back sub-region lists at least two exercises. The new packs are the low-to-high cable fly, high-to-low cable crossover, dumbbell shoulder press, front raise, lateral raise, cable lateral raise, reverse pec deck, face pull, dumbbell curl, hammer curl, cable triceps pushdown, overhead triceps extension, wrist curl, farmer's carry, back extension and bird dog. The shoulder press, lateral raise, dumbbell curl and triceps pushdown name their movement SVGs (`shoulder_press`, `lateral_raise`, `biceps_curl`, `triceps_pushdown`). The lat pulldown, seated cable row and bench press now name `lat_pulldown`, `seated_row` and `bench_press`, and each of their faults carries a `visual`. The other new packs are voice-only. `npm run verify` checks the following in `packs.test.ts`, `contract.test.ts` and `parser.test.ts`:
+- every upper-body sub-region returns at least two exercises from `exercisesForRegion`;
+- each SPT-50 pack has 2–4 faults, and no fault is felt in a target region;
+- a pack with an SVG gives every fault a `visual` control that SVG can draw;
+- fixes stay within 25 words;
+- new exercise names parse ahead of region words ("lateral raise, feeling it in my traps").
+
+These checks cover the data only. Until SPT-51 registers a figure, an SVG-backed pack shows no movement view.
+## SPT-53 lower-body and core packs
+
+`src/brain/packs/packs.test.ts` requires at least two exercises each for quads, hamstrings, glutes, calves and abs, and two to four faults per leg or core pack. It also checks that spoken exercise names select the right pack without swallowing felt-region words (for example "rdl, feel it in my lower back not hamstrings"). The existing contract tests cover the 25-word cue cap, SVG control allow-lists, and faults never felt in a pack's own target. On 2026-12-01 the ExRx source links were checked in a browser against the ExRx exercise directories. Leg and core SVG rendering belongs to SPT-52 and is not checked here.
+
 ## SPT-48 integrated brain slice
 
 `/` is the coach: the anatomy figure (SPT-45) with the pec-fly movement view (SPT-46) and the voice dock (SPT-47), and every decision comes from the deterministic brain (SPT-43) over the knowledge packs (SPT-44). `/about` is the landing page and `/app` is the earlier single-exercise loop.

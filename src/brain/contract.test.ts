@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 
 import {
   areaIds, bodyAreas, bodyRegions, brainLines, brainThresholds, decide, demoMemory, emptyMemory,
-  ExercisePackSchema, exercisePacks, exercisesForRegion, initialCoachState, regionIds, UserMemorySchema,
+  ExercisePackSchema, exercisePacks, movementSvgControls, exercisesForRegion, initialCoachState, regionIds, UserMemorySchema,
 } from './index';
 
 test('every region belongs to exactly one area and every area lists known regions', () => {
@@ -40,4 +40,14 @@ test('pain always stops the set, whatever the engine implementation', () => {
   expect(decision.action).toBe('pain_stop');
   expect(decision.say[0]?.text).toBe(brainLines.painStop);
   expect(decision.state.phase).toBe('stopped');
+});
+
+test('a pack with a movement SVG only uses mistake controls that SVG can draw', () => {
+  for (const pack of exercisePacks) {
+    if (pack.movementSvg === null) continue;
+    const allowed: readonly string[] = movementSvgControls[pack.movementSvg];
+    for (const fault of pack.faults) {
+      if (fault.visual) expect(allowed, `${pack.id}/${fault.id}`).toContain(fault.visual.control);
+    }
+  }
 });

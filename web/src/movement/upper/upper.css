@@ -1,0 +1,17 @@
+/* Upper-body movement figures (SPT-51). Builds on movement.css; every selector is scoped under .mv. */
+.mv .up-machine line { stroke-linecap: round; }
+.mv .up-steel { stroke: var(--mv-steel); stroke-width: 7; }
+.mv .up-cable { stroke: #8d7b69; stroke-width: 2.5; }
+.mv .up-bar { stroke: var(--mv-ink); stroke-width: 7; stroke-linecap: round; }
+.mv .up-handle { stroke: var(--mv-ink); stroke-width: 7; stroke-linecap: round; }
+.mv .up-seat { stroke: #6f5a4b; stroke-width: 18; stroke-linecap: round; }
+.mv .up-pad { stroke: #6f5a4b; stroke-width: 20; stroke-linecap: round; }
+.mv .up-pulley { fill: #8d7b69; }
+.mv .up-plate { fill: #5b463a; stroke: var(--mv-ink); stroke-width: 2; }
+.mv .up-shoe { fill: none; stroke: var(--mv-ink); stroke-width: 12; stroke-linecap: round; }
+.mv .up-leg-behind .mv-leg { stroke: #594537; }
+.mv .up-leg-behind .mv-shin { stroke: #b98761; }
+.mv .up-phase { width: auto; min-width: 68px; max-width: 120px; line-height: 1.2; }
+/* Long region lists wrap as one centred sentence instead of squeezing the label. */
+.mv[data-movement] .mv-feel { display: block; text-align: center; }
+.mv[data-movement] .mv-feel .mv-dot { display: inline-block; vertical-align: -1px; margin-right: 8px; }

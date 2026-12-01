@@ -1,6 +1,6 @@
 import { ExercisePackSchema, type ExercisePack } from '../contract.ts';
 
-// Lats and upper back, voice-only. Prototype wording until a trainer reviews it.
+// Lats and upper back, with the seated_row movement SVG (SPT-50). Prototype wording until a trainer reviews it.
 export const seatedCableRow: ExercisePack = ExercisePackSchema.parse({
   id: 'seated-cable-row',
   name: 'Seated cable row',
@@ -29,6 +29,7 @@ export const seatedCableRow: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like elbowing someone standing behind you; hands are just hooks.',
       },
       loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'pull_with_hands', pressureMovesTo: ['biceps', 'forearms'] },
     },
     {
       id: 'torso_swings',
@@ -41,6 +42,7 @@ export const seatedCableRow: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like rowing a boat while sitting on a stool.',
       },
       loadAdjust: { kind: 'reduce_percent', percent: 15 },
+      visual: { control: 'torso_lean_back', pressureMovesTo: ['lower_back'] },
     },
     {
       id: 'shoulders_shrug',
@@ -53,9 +55,23 @@ export const seatedCableRow: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like putting your shoulder blades into your back pockets.',
       },
       loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'shrug_shoulders', pressureMovesTo: ['shoulders.front', 'shoulders.rear'] },
+    },
+    {
+      id: 'back_rounds',
+      name: 'Back rounds forward',
+      feltRegions: ['lower_back'],
+      prior: 0.35,
+      probe: 'When your arms go long, does your back round forward?',
+      fix: {
+        focus: 'Keep your chest up and stop the stretch before your back rounds.',
+        analogy: 'Like sitting tall at a desk, not slumping over it.',
+      },
+      loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'back_rounds', pressureMovesTo: ['lower_back'] },
     },
   ],
-  movementSvg: null,
+  movementSvg: 'seated_row',
   loading: { unit: 'kg', stepKg: 5, repRange: [10, 12], sets: 3 },
   status: 'prototype',
   sources: [

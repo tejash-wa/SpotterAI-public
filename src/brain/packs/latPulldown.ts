@@ -1,6 +1,6 @@
 import { ExercisePackSchema, type ExercisePack } from '../contract.ts';
 
-// Lats, voice-only. Prototype wording until a trainer reviews it.
+// Lats, with the lat_pulldown movement SVG (SPT-50). Prototype wording until a trainer reviews it.
 export const latPulldown: ExercisePack = ExercisePackSchema.parse({
   id: 'lat-pulldown',
   name: 'Lat pulldown',
@@ -29,6 +29,7 @@ export const latPulldown: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like hanging a bag on a hook instead of squeezing it.',
       },
       loadAdjust: { kind: 'none' },
+      visual: { control: 'pull_with_hands', pressureMovesTo: ['forearms'] },
     },
     {
       id: 'lats_not_switching_on',
@@ -41,6 +42,7 @@ export const latPulldown: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like waking a sleepy friend before asking for help.',
       },
       loadAdjust: { kind: 'activation_set', reps: 3, percent: 40 },
+      visual: { control: 'pull_with_hands', pressureMovesTo: ['biceps'] },
     },
     {
       id: 'leaning_back_too_far',
@@ -53,9 +55,23 @@ export const latPulldown: ExercisePack = ExercisePackSchema.parse({
         analogy: 'Like sitting back in a chair, not lying down in it.',
       },
       loadAdjust: { kind: 'reduce_percent', percent: 15 },
+      visual: { control: 'torso_lean_back', pressureMovesTo: ['lower_back', 'biceps'] },
+    },
+    {
+      id: 'shoulders_shrug',
+      name: 'Shoulders shrug up',
+      feltRegions: ['upper_back', 'shoulders.rear'],
+      prior: 0.4,
+      probe: 'Do your shoulders rise toward your ears as you pull?',
+      fix: {
+        focus: 'Pull your shoulders down first, then bring your elbows down.',
+        analogy: 'Like putting your shoulders into your back pockets.',
+      },
+      loadAdjust: { kind: 'reduce_percent', percent: 10 },
+      visual: { control: 'shrug_shoulders', pressureMovesTo: ['upper_back'] },
     },
   ],
-  movementSvg: null,
+  movementSvg: 'lat_pulldown',
   loading: { unit: 'kg', stepKg: 5, repRange: [10, 12], sets: 3 },
   status: 'prototype',
   sources: [{ title: 'ACE Exercise Library: Seated lat pulldown', url: 'https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/' }],
